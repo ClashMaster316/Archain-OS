@@ -1,18 +1,18 @@
-Archains
+# Archains
 Customized Arch Linux with Hyprland for Chains
 
 Archains is a customized Arch Linux setup featuring the Hyprland Wayland compositor, along with personalized terminal aesthetics, shell configurations, and a streamlined desktop experience.
 
-📀 Combining ISO Parts
+## 📀 Combining ISO Parts
 
 If the ISO image is distributed in multiple parts, combine them into a single ISO file before proceeding.
 
-Run the following command:
+### Run the following command:
 
-bash
-cd ~/Downloads
+    bash
+    cd ~/Downloads
 
-cat Archains.part.0 Archains.part.1 Archains.part.2 > Archains-recovered.iso
+    cat Archains.part.0 Archains.part.1 Archains.part.2 > Archains-recovered.iso
 
 
 This will generate Archains-recovered.iso in your Downloads directory.
