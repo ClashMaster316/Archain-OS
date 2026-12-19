@@ -257,5 +257,13 @@ Customized Arch Hyprland for Chains
 
           allow_remote_control yes
 
-macos_traditional_fullscreen yes
+          macos_traditional_fullscreen yes
+
+## StarShip Configuration:
+
+### Run:
+
+          curl -sS https://starship.rs/install.sh | sh
+
+          
 
