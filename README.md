@@ -1,4 +1,4 @@
-<center> # Archains </center>
+# Archains
 Customized Arch Hyprland for Chains
 
 ## Combining ISO:
