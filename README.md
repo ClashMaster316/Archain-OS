@@ -259,6 +259,12 @@ Customized Arch Hyprland for Chains
 
           macos_traditional_fullscreen yes
 
+## Setting Fish Shell as Defualt
+
+### Run:
+
+          chsh -s /usr/bin/fish
+
 ## StarShip Configuration:
 
 ### Run:
