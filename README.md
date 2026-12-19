@@ -2,19 +2,19 @@
 Customized Arch Hyprland for Chains
 
 ## Combining ISO:
-     ### run:
+### run:
        cd ~/Downloads \
          cat Archains.part.0 Archains.part.1 Archains.part.2 > Archains-recovered.iso
 
 ## Flash ISO to a USB and Boot into it:
-     ### run:
+### run:
           sudo eggs sysinstall krill
 
 ## Kitty Customization:
-     ### run:
+### run:
           sudo nvim ~/.config/kitty/kitty.conf
 
-     ### Paste:
+### Paste:
           # vim:fileencoding=utf-8:ft=conf
 
           # Font family. You can also specify different fonts for the
