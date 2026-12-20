@@ -22,12 +22,12 @@ The ISO is distributed in three parts. Download all of them into `~/Downloads`, 
 
 ```bash
 cd ~/Downloads
-cat Archains.part.0 Archains.part.1 Archains.part.2 > Archains-recovered.iso
+cat Archains.part.0 Archains.part.1 Archains.part.2 > Archains.iso
 ```
 
 ### 2. Flash and boot
 
-Flash `Archains-recovered.iso` to a USB drive with your preferred tool (for example balenaEtcher, Ventoy, or `dd`), then boot from the drive.
+Flash `Archains.iso` to a USB drive with your preferred tool (for example balenaEtcher, Ventoy, or `dd`), then boot from the drive.
 
 ### 3. Install
 
