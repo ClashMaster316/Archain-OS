@@ -465,6 +465,6 @@ Paste:
     ]
 }
 ```
-Download a .png file
-Move the image into ~/.config/fastfetch/images/
-Rename the image into ==> logo.png
+Download a .png file:
+Move the image into ~/.config/fastfetch/images/:
+Rename the image into ==> logo.png:
