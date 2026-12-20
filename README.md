@@ -12,6 +12,7 @@ A customized Arch Linux ISO with the Hyprland compositor, tailored for Chains.
   - [Kitty](#kitty)
   - [Fish shell](#fish-shell)
   - [Starship prompt](#starship-prompt)
+  - [Zen Permission](#zen-permissions)
 
 ## Installation
 
@@ -321,11 +322,11 @@ Then enable it in Fish by adding this line to `~/.config/fish/config.fish`:
 starship init fish | source
 ```
 
-## Fix Zen Browser Flatpak Download Permissions
+### Zen Permissions
 
 If Zen Browser says files are downloaded but they don't appear in your Downloads folder, it may be a Flatpak filesystem permission issue.
 
-### Solution:
+#### Solution:
 
 Run this command in your terminal:
 
