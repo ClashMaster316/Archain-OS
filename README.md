@@ -49,9 +49,6 @@ nvim ~/.config/kitty/kitty.conf
 
 Then paste in the configuration below.
 
-<details>
-<summary><strong>Click to expand <code>kitty.conf</code></strong></summary>
-
 ```conf
 # vim:fileencoding=utf-8:ft=conf
 
@@ -301,8 +298,6 @@ allow_remote_control yes
 macos_traditional_fullscreen yes
 ```
 
-</details>
-
 ### Fish shell
 
 Set Fish as your default shell:
@@ -336,7 +331,7 @@ If Zen Browser says files are downloaded but they don't appear in your Downloads
 
 Run this command in your terminal:
 
-```bash
+```fish
 flatpak override --user --filesystem=xdg-download:rw app.zen_browser.zen
 ```
 
@@ -348,3 +343,131 @@ Does not grant access to all files and folders.
 Restart Zen Browser after running the command.
 
 That's it! Your downloads should now appear in your normal Downloads folder.
+
+### Fastfetch Config
+
+make directory for fastfetch config:
+
+```fish
+mkdir -p ~/.config/fastfetch/images
+
+sudo nano ~/.config/fastfetch/config.jsonc
+```
+
+Paste:
+
+```
+{
+    "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
+    "logo": {
+    	"source": "~/.config/fastfetch/images/logo.png",
+    	"type": "kitty",
+      	"height": 20,
+      	"padding": {
+    		"top": 1
+      	}
+    },
+    "display": {
+          "separator": " ➜  "
+    },
+    "modules": [
+        "break",
+        "break",
+        "break",
+         {
+            "type": "os",
+            "key": "OS   ",
+            "keyColor": "31",  // = color1
+        },
+        {
+            "type": "kernel",
+            "key": " ├  ",
+            "keyColor": "31",
+        },
+        {
+            "type": "packages",
+            "format": "{} (pacman)",
+            "key": " ├ 󰏖 ",
+            "keyColor": "31",  
+        },
+        {
+            "type": "shell",
+            "key": " └  ",
+            "keyColor": "31", 
+        },
+        "break",
+        {
+            "type": "wm",
+            "key": "WM   ",
+            "keyColor": "32", 
+        },
+        {
+            "type": "wmtheme",
+            "key": " ├ 󰉼 ",
+            "keyColor": "32",
+        },
+        {
+            "type": "icons",
+            "key": " ├ 󰀻 ",
+            "keyColor": "32",
+        },
+        {
+            "type": "cursor",
+            "key": " ├  ",
+            "keyColor": "32", 
+        },
+        {
+            "type": "terminal",
+            "key": " ├  ",
+            "keyColor": "32",
+        },
+        {
+            "type": "terminalfont",
+            "key": " └  ",
+            "keyColor": "32", 
+        },
+        "break",
+        {
+            "type": "host",
+            "format": "{5} {1} Type {2}",
+            "key": "PC   ",
+            "keyColor": "33",
+        },
+        {
+            "type": "cpu",
+            "format": "{1} ({3}) @ {7} GHz",
+            "key": " ├  ",
+            "keyColor": "33",
+        },
+        {
+            "type": "gpu",
+            "format": "{1} {2} @ {12} GHz",            
+            "key": " ├ 󰢮 ",
+            "keyColor": "33",
+        },
+        {
+            "type": "memory",
+            "key": " ├  ",
+            "keyColor": "33",
+        },
+        {
+            "type": "swap",
+            "key": " ├ 󰓡 ",
+            "keyColor": "33",
+        },
+        {
+            "type": "disk",
+            "key": " └ 󰋊 ",
+            "keyColor": "33",
+        },
+        "break",
+        "break",
+    ]
+}
+```
+
+Move the image into ~/.config/fastfetch/images/ :
+
+<img width="2526" height="4096" alt="logo" src="https://github.com/user-attachments/assets/66ef03bf-1c63-4f28-8963-a88a25f9fe00" />
+
+Rename the image into ==> logo.png
