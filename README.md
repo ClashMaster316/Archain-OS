@@ -29,8 +29,8 @@ https://github.com/user-attachments/assets/d5d18d40-f109-4ff6-b991-87b0a52fd468
   - [🐱 Kitty](#-kitty)
   - [🐟 Fish Shell](#-fish-shell)
   - [🚀 Starship Prompt](#-starship-prompt)
-  - [🌀 Zen Browser Permissions](#-zen-browser-permissions)
   - [📊 Fastfetch Config](#-fastfetch-config)
+  - [🌀 Zen Browser Permissions](#-zen-browser-permissions)
 
 ---
 
