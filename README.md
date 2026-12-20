@@ -1,35 +1,78 @@
-# Archains
+<div align="center">
 
-A customized Arch Linux ISO with the Hyprland compositor, tailored for Chains.
+# ⛓️ Archains
 
-## Contents
+### A customized Arch Linux ISO with the Hyprland compositor, tailored for Chains
 
-- [Installation](#installation)
-  - [1. Recombine the ISO](#1-recombine-the-iso)
-  - [2. Flash and boot](#2-flash-and-boot)
-  - [3. Install](#3-install)
-- [Post-install setup](#post-install-setup)
-  - [Kitty](#kitty)
-  - [Fish shell](#fish-shell)
-  - [Starship prompt](#starship-prompt)
-  - [Zen Permission](#zen-permissions)
+![Arch Linux](https://img.shields.io/badge/Arch_Linux-1793D1?style=for-the-badge&logo=arch-linux&logoColor=white)
+![Hyprland](https://img.shields.io/badge/Hyprland-58E1FF?style=for-the-badge&logo=hyprland&logoColor=black)
+![Kitty](https://img.shields.io/badge/Kitty-000000?style=for-the-badge&logo=kitty&logoColor=white)
+![Fish](https://img.shields.io/badge/Fish_Shell-4AAE46?style=for-the-badge)
+![Starship](https://img.shields.io/badge/Starship-DD0B78?style=for-the-badge&logo=starship&logoColor=white)
 
-## Installation
+<img width="1920" height="1080" alt="Archains desktop screenshot" src="https://github.com/user-attachments/assets/24a43baa-6387-424d-b11f-d5285beb3ae5" />
 
-### 1. Recombine the ISO
+</div>
 
-The ISO is distributed in three parts. Download all of them into `~/Downloads`, then join them back together:
+---
+
+## 📑 Contents
+
+- [✨ What's Inside](#-whats-inside)
+- [💿 Installation](#-installation)
+  - [📦 1. Recombine the ISO](#-1-recombine-the-iso)
+  - [🔌 2. Flash and Boot](#-2-flash-and-boot)
+  - [🧰 3. Install](#-3-install)
+- [🎨 Post-Install Setup](#-post-install-setup)
+  - [🐱 Kitty](#-kitty)
+  - [🐟 Fish Shell](#-fish-shell)
+  - [🚀 Starship Prompt](#-starship-prompt)
+  - [🌀 Zen Browser Permissions](#-zen-browser-permissions)
+  - [📊 Fastfetch Config](#-fastfetch-config)
+
+---
+
+## ✨ What's Inside
+
+| | Component | Purpose |
+|---|---|---|
+| 🐧 | **Arch Linux** | The base system |
+| 🪟 | **Hyprland** | Dynamic tiling Wayland compositor |
+| 🐱 | **Kitty** | GPU-accelerated terminal |
+| 🐟 | **Fish** | Friendly interactive shell |
+| 🚀 | **Starship** | Fast, minimal prompt |
+| 🌀 | **Zen Browser** | Privacy-focused browser (Flatpak) |
+| 📊 | **Fastfetch** | System info with a custom logo |
+| 🥚 | **eggs + krill** | Live ISO and system installer |
+
+---
+
+## 💿 Installation
+
+### 📦 1. Recombine the ISO
+
+The ISO is distributed in **three parts**. Download all of them into `~/Downloads`, then join them back together:
 
 ```bash
 cd ~/Downloads
 cat Archains.part.0 Archains.part.1 Archains.part.2 > Archains.iso
 ```
 
-### 2. Flash and boot
+> [!IMPORTANT]
+> Make sure all three parts are fully downloaded and kept in the same folder, or the recombined ISO won't boot.
 
-Flash `Archains.iso` to a USB drive with your preferred tool (for example balenaEtcher, Ventoy, or `dd`), then boot from the drive.
+### 🔌 2. Flash and Boot
 
-### 3. Install
+Flash `Archains.iso` to a USB drive with your preferred tool, then boot from the drive:
+
+- 🔥 [balenaEtcher](https://etcher.balena.io/)
+- 🧷 [Ventoy](https://www.ventoy.net/)
+- 💾 `dd`
+
+> [!WARNING]
+> Flashing erases everything on the USB drive. Back up anything you need first.
+
+### 🧰 3. Install
 
 From the live session, start the installer:
 
@@ -37,9 +80,11 @@ From the live session, start the installer:
 sudo eggs sysinstall krill
 ```
 
-## Post-install setup
+---
 
-### Kitty
+## 🎨 Post-Install Setup
+
+### 🐱 Kitty
 
 Open the Kitty config file:
 
@@ -48,6 +93,9 @@ nvim ~/.config/kitty/kitty.conf
 ```
 
 Then paste in the configuration below.
+
+<details>
+<summary>📋 <b>Click to expand the full <code>kitty.conf</code></b></summary>
 
 ```conf
 # vim:fileencoding=utf-8:ft=conf
@@ -298,7 +346,9 @@ allow_remote_control yes
 macos_traditional_fullscreen yes
 ```
 
-### Fish shell
+</details>
+
+### 🐟 Fish Shell
 
 Set Fish as your default shell:
 
@@ -306,7 +356,10 @@ Set Fish as your default shell:
 chsh -s /usr/bin/fish
 ```
 
-### Starship prompt
+> [!TIP]
+> Log out and back in for the new default shell to take effect.
+
+### 🚀 Starship Prompt
 
 Install [Starship](https://starship.rs):
 
@@ -320,14 +373,11 @@ Then enable it in Fish by adding this line to `~/.config/fish/config.fish`:
 starship init fish | source
 ```
 
+### 🌀 Zen Browser Permissions
 
-<img width="1920" height="1080" alt="Screenshot_2026-12-20_10-44-37" src="https://github.com/user-attachments/assets/24a43baa-6387-424d-b11f-d5285beb3ae5" />
+If Zen Browser says files are downloaded but they don't appear in your Downloads folder, it may be a **Flatpak filesystem permission** issue.
 
-### Zen Permissions
-
-If Zen Browser says files are downloaded but they don't appear in your Downloads folder, it may be a Flatpak filesystem permission issue.
-
-#### Solution:
+#### 🩹 Solution
 
 Run this command in your terminal:
 
@@ -335,28 +385,34 @@ Run this command in your terminal:
 flatpak override --user --filesystem=xdg-download:rw app.zen_browser.zen
 ```
 
-This grants Zen Browser read and write access to your Downloads folder only.
+This grants Zen Browser read and write access to your **Downloads folder only**.
 
-Notes
-Does not grant access to your entire home directory.
-Does not grant access to all files and folders.
-Restart Zen Browser after running the command.
+#### 📝 Notes
 
-That's it! Your downloads should now appear in your normal Downloads folder.
+- ✅ Only grants access to your Downloads folder
+- ❌ Does **not** grant access to your entire home directory
+- ❌ Does **not** grant access to all files and folders
+- 🔄 Restart Zen Browser after running the command
 
-### Fastfetch Config
+That's it! Your downloads should now appear in your normal Downloads folder. 🎉
 
-make directory for fastfetch config:
+### 📊 Fastfetch Config
+
+**1. Create the config directory**
 
 ```fish
 mkdir -p ~/.config/fastfetch/images
-
-sudo nano ~/.config/fastfetch/config.jsonc
 ```
 
-Paste:
+**2. Open the config file**
 
+```fish
+nano ~/.config/fastfetch/config.jsonc
 ```
+
+**3. Paste in the following**
+
+```jsonc
 {
     "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
     "logo": {
@@ -381,7 +437,7 @@ Paste:
         },
         {
             "type": "kernel",
-            "key": " ├  ",
+            "key": " ├  ",
             "keyColor": "31",
         },
         {
@@ -392,7 +448,7 @@ Paste:
         },
         {
             "type": "shell",
-            "key": " └  ",
+            "key": " └  ",
             "keyColor": "31", 
         },
         "break",
@@ -413,17 +469,17 @@ Paste:
         },
         {
             "type": "cursor",
-            "key": " ├  ",
+            "key": " ├  ",
             "keyColor": "32", 
         },
         {
             "type": "terminal",
-            "key": " ├  ",
+            "key": " ├  ",
             "keyColor": "32",
         },
         {
             "type": "terminalfont",
-            "key": " └  ",
+            "key": " └  ",
             "keyColor": "32", 
         },
         "break",
@@ -436,7 +492,7 @@ Paste:
         {
             "type": "cpu",
             "format": "{1} ({3}) @ {7} GHz",
-            "key": " ├  ",
+            "key": " ├  ",
             "keyColor": "33",
         },
         {
@@ -447,7 +503,7 @@ Paste:
         },
         {
             "type": "memory",
-            "key": " ├  ",
+            "key": " ├  ",
             "keyColor": "33",
         },
         {
@@ -465,6 +521,22 @@ Paste:
     ]
 }
 ```
-Download a .png file:
-Move the image into ~/.config/fastfetch/images/:
-Rename the image into ==> logo.png:
+
+**4. Add your logo**
+
+1. 🖼️ Download a `.png` image you like
+2. 📂 Move it into `~/.config/fastfetch/images/`
+3. ✏️ Rename it to `logo.png`
+
+> [!NOTE]
+> The icons in the config use [Nerd Font](https://www.nerdfonts.com/) glyphs, so make sure your terminal font is a Nerd Font or they'll show as empty boxes.
+
+Run `fastfetch` to see the result. 🎉
+
+---
+
+<div align="center">
+
+Made with ⛓️ for Chains
+
+</div>
