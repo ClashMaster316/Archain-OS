@@ -303,9 +303,6 @@ macos_traditional_fullscreen yes
 
 </details>
 
-<img width="1920" height="1080" alt="Screenshot_2026-12-20_10-44-37" src="https://github.com/user-attachments/assets/24a43baa-6387-424d-b11f-d5285beb3ae5" />
-
-
 ### Fish shell
 
 Set Fish as your default shell:
@@ -327,6 +324,9 @@ Then enable it in Fish by adding this line to `~/.config/fish/config.fish`:
 ```fish
 starship init fish | source
 ```
+
+
+<img width="1920" height="1080" alt="Screenshot_2026-12-20_10-44-37" src="https://github.com/user-attachments/assets/24a43baa-6387-424d-b11f-d5285beb3ae5" />
 
 ### Zen Permissions
 
