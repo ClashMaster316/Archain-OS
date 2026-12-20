@@ -320,3 +320,24 @@ Then enable it in Fish by adding this line to `~/.config/fish/config.fish`:
 ```fish
 starship init fish | source
 ```
+
+## Fix Zen Browser Flatpak Download Permissions
+
+If Zen Browser says files are downloaded but they don't appear in your Downloads folder, it may be a Flatpak filesystem permission issue.
+
+### Solution:
+
+Run this command in your terminal:
+
+```bash
+flatpak override --user --filesystem=xdg-download:rw app.zen_browser.zen
+```
+
+This grants Zen Browser read and write access to your Downloads folder only.
+
+Notes
+Does not grant access to your entire home directory.
+Does not grant access to all files and folders.
+Restart Zen Browser after running the command.
+
+That's it! Your downloads should now appear in your normal Downloads folder.
