@@ -83,6 +83,9 @@ selection_foreground #2f2f2f
 # The background for selections
 selection_background #d75f5f
 
+# Opacity
+background_opacity 0.8
+
 # The cursor color
 cursor           #8fee96
 
