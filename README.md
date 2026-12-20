@@ -465,9 +465,6 @@ Paste:
     ]
 }
 ```
-
-Move the image into ~/.config/fastfetch/images/ :
-
-<img width="2526" height="4096" alt="logo" src="https://github.com/user-attachments/assets/66ef03bf-1c63-4f28-8963-a88a25f9fe00" />
-
+Download a .png file
+Move the image into ~/.config/fastfetch/images/
 Rename the image into ==> logo.png
