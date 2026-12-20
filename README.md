@@ -11,15 +11,8 @@
 ![Starship](https://img.shields.io/badge/Starship-DD0B78?style=for-the-badge&logo=starship&logoColor=white)
 
 
-
-
-
 https://github.com/user-attachments/assets/d5d18d40-f109-4ff6-b991-87b0a52fd468
 
-
-
-
-<img width="1920" height="1080" alt="Archains desktop screenshot" src="https://github.com/user-attachments/assets/24a43baa-6387-424d-b11f-d5285beb3ae5" />
 
 </div>
 
