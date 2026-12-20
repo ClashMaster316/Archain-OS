@@ -375,29 +375,6 @@ Then enable it in Fish by adding this line to `~/.config/fish/config.fish`:
 starship init fish | source
 ```
 
-### 🌀 Zen Browser Permissions
-
-If Zen Browser says files are downloaded but they don't appear in your Downloads folder, it may be a **Flatpak filesystem permission** issue.
-
-#### 🩹 Solution
-
-Run this command in your terminal:
-
-```fish
-flatpak override --user --filesystem=xdg-download:rw app.zen_browser.zen
-```
-
-This grants Zen Browser read and write access to your **Downloads folder only**.
-
-#### 📝 Notes
-
-- ✅ Only grants access to your Downloads folder
-- ❌ Does **not** grant access to your entire home directory
-- ❌ Does **not** grant access to all files and folders
-- 🔄 Restart Zen Browser after running the command
-
-That's it! Your downloads should now appear in your normal Downloads folder. 🎉
-
 ### 📊 Fastfetch Config
 
 **1. Create the config directory**
@@ -534,6 +511,30 @@ nano ~/.config/fastfetch/config.jsonc
 > The icons in the config use [Nerd Font](https://www.nerdfonts.com/) glyphs, so make sure your terminal font is a Nerd Font or they'll show as empty boxes.
 
 Run `fastfetch` to see the result. 🎉
+
+
+### 🌀 Zen Browser Permissions
+
+If Zen Browser says files are downloaded but they don't appear in your Downloads folder, it may be a **Flatpak filesystem permission** issue.
+
+#### 🩹 Solution
+
+Run this command in your terminal:
+
+```fish
+flatpak override --user --filesystem=xdg-download:rw app.zen_browser.zen
+```
+
+This grants Zen Browser read and write access to your **Downloads folder only**.
+
+#### 📝 Notes
+
+- ✅ Only grants access to your Downloads folder
+- ❌ Does **not** grant access to your entire home directory
+- ❌ Does **not** grant access to all files and folders
+- 🔄 Restart Zen Browser after running the command
+
+That's it! Your downloads should now appear in your normal Downloads folder. 🎉
 
 ---
 
