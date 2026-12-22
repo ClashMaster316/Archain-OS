@@ -133,7 +133,9 @@ Copy the Quickshell config:
 
 ### 🌄 4. Wallpapers
 
-<img width="1920" height="1920" alt="collage-maker" src="https://github.com/user-attachments/assets/51233150-a683-4cb7-961c-a55cd62661b7" />
+<p align="center">
+  <img width="500" alt="collage-maker" src="https://github.com/user-attachments/assets/51233150-a683-4cb7-961c-a55cd62661b7" />
+</p>
 
 
 Copy the wallpapers to your Pictures folder:
