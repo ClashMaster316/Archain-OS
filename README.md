@@ -86,6 +86,25 @@ sudo eggs sysinstall krill
 
 ## 🎨 Post-Install Setup
 
+### Cloning Repository 
+
+Run:
+
+```bash
+git clone https://github.com/ClashMaster316/Archain-OS.git
+```
+
+Username:
+```
+ClashMaster316
+```
+
+Password:
+
+```
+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
+```
+
 ### 🐱 Kitty
 
 Open the Kitty config file:
@@ -549,6 +568,3 @@ Made with ⛓️ for Chains
 
 </div>
 
-```
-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
-```
