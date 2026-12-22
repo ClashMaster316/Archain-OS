@@ -115,6 +115,10 @@ github_pat_11BKOHH2Y0cLS00gRPhYgo_ug3U4Vn0nB8A2jGTangGjeMsD93Z9oYIOZfTdpu9JndWAX
 
 ### 🪟 2. Hyprland
 
+<p align="center">
+<img width="500"  alt="Screenshot_2026-12-22_21-52-27" src="https://github.com/user-attachments/assets/3133171f-c909-407a-9840-db8d413305b0" />
+</p>
+
 Copy the Hyprland config:
 
 ```bash
