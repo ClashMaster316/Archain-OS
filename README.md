@@ -1,6 +1,6 @@
 <div align="center">
 
-# ⛓️ Archains
+# ⛓️ Archain
 
 ### A customized Arch Linux ISO with the Hyprland compositor, tailored for Chains
 
@@ -9,9 +9,6 @@
 ![Kitty](https://img.shields.io/badge/Kitty-000000?style=for-the-badge&logo=kitty&logoColor=white)
 ![Fish](https://img.shields.io/badge/Fish_Shell-4AAE46?style=for-the-badge)
 ![Starship](https://img.shields.io/badge/Starship-DD0B78?style=for-the-badge&logo=starship&logoColor=white)
-
-
-<img width="1920" alt="Gemini_Generated_Image_73973d917be2e18f-Photoroom" src="https://github.com/user-attachments/assets/69935618-1bd3-481a-9216-d0377f6a96cd" />
 
 
 </div>
