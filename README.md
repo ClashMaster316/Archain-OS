@@ -138,7 +138,7 @@ Copy the Quickshell config:
 ### 🌄 4. Wallpapers
 
 <p align="center">
-  <img width="500" alt="collage-maker" src="https://github.com/user-attachments/assets/51233150-a683-4cb7-961c-a55cd62661b7" />
+  <img width="600" alt="collage-maker" src="https://github.com/user-attachments/assets/51233150-a683-4cb7-961c-a55cd62661b7" />
 </p>
 
 
@@ -149,6 +149,10 @@ cp -r ~/Archain-OS/Wallpapers/ ~/Pictures/
 ```
 
 ### 🐱 5. Kitty
+
+<p align="center">
+  <img width="600" alt="Screenshot_2026-12-22_21-56-36" src="https://github.com/user-attachments/assets/74adb008-bc87-4008-a213-d79bd8cff76b" />
+</p>
 
 Copy the Kitty config:
 
