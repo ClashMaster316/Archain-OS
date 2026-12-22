@@ -209,6 +209,10 @@ Run `fastfetch` to see the result.
 
 ### 💡 9. Luciole
 
+<p align="center">
+  <img width="600" alt="Screenshot_2026-12-22_21-59-16" src="https://github.com/user-attachments/assets/98f44310-bc95-4026-9cf2-fadbc6692f0e" />
+</p>
+
 Copy the Luciole config:
 
 ```fish
