@@ -10,6 +10,8 @@
 ![Fish](https://img.shields.io/badge/Fish_Shell-4AAE46?style=for-the-badge)
 ![Starship](https://img.shields.io/badge/Starship-DD0B78?style=for-the-badge&logo=starship&logoColor=white)
 
+<img width="960" alt="Screenshot_2026-12-22_22-22-32" src="https://github.com/user-attachments/assets/f091a76c-d5e0-4a65-be74-654bfd87e49a" />
+
 
 </div>
 
