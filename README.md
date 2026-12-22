@@ -123,7 +123,7 @@ Run:
 
 ### Wallpaper
 
-<img width="960" height="960" alt="collage-maker" src="https://github.com/user-attachments/assets/d56a3c62-75cd-4264-a749-976beceb9c2c" />
+<img width="1920" height="1920" alt="collage-maker" src="https://github.com/user-attachments/assets/d56a3c62-75cd-4264-a749-976beceb9c2c" />
 
 
 Run:
