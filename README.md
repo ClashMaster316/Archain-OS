@@ -527,9 +527,6 @@ flatpak override --user --filesystem=xdg-download:rw app.zen_browser.zen
 flatpak override --user \
         --filesystem=xdg-download \
         --filesystem=~/Downloads \
-        --filesystem=~/Documents \
-        --filesystem=~/Pictures \
-        --filesystem=~/Videos \
         app.zen_browser.zen
 ```
 
