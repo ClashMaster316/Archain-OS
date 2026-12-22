@@ -105,7 +105,23 @@ Password:
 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
 ```
 
-## Wallpaper
+### Hyprland
+
+Run:
+```bash
+[ -e ~/.config/hypr ] && mv ~/.config/hypr ~/.config/hypr.bak-$(date +%s)
+  cp -r ~/Archain-OS/hypr ~/.config/
+```
+
+### Quickshell
+
+Run:
+```bash
+[ -e ~/.config/quickshell ] && mv ~/.config/quickshell ~/.config/quickshell.bak-$(date +%s)
+  cp -r ~/Archain-OS/quickshell ~/.config/
+```
+
+### Wallpaper
 
 Run:
 ```bash
@@ -166,6 +182,12 @@ Run:
 
 Run `fastfetch` to see the result. 🎉
 
+### Luciole
+Run:
+```fish
+[ -e ~/.config/luciole ] && mv ~/.config/luciole ~/.config/luciole.bak-$(date +%s)
+  cp -r ~/Archain-OS/luciole ~/.config/
+```
 
 ### 🌀 Zen Browser Permissions
 
