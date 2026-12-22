@@ -1,0 +1,19 @@
+schema_version = 1
+
+[browser]
+always_show_tab_bar = false
+background_opacity = 0.65
+corner_radius_scale = 2.0
+operations_button = "busy"
+show_hidden = true
+show_network = false
+show_new_folder_button = false
+show_parent_button = false
+show_preview = false
+show_recent = false
+show_search_field = false
+show_sidebar_button = false
+show_sort_button = false
+show_view_switch = false
+sidebar_width = 160
+view_mode = "grid"
