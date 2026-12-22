@@ -374,7 +374,7 @@ macos_traditional_fullscreen yes
 Set Fish as your default shell:
 
 ```bash
-chsh -s /usr/bin/fish
+sudo chsh -s /usr/bin/fish
 ```
 
 > [!TIP]
@@ -384,7 +384,7 @@ chsh -s /usr/bin/fish
 
 Install [Starship](https://starship.rs):
 
-```bash
+```fish
 curl -sS https://starship.rs/install.sh | sh
 ```
 
