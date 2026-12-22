@@ -529,7 +529,8 @@ flatpak override --user \
         --filesystem=~/Downloads \
         --filesystem=~/Documents \
         --filesystem=~/Pictures \
-        --filesystem=~/Videos
+        --filesystem=~/Videos \
+        app.zen_browser.zen
 ```
 
 This grants Zen Browser read and write access to your **Downloads folder only**.
