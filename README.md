@@ -11,7 +11,7 @@
 ![Starship](https://img.shields.io/badge/Starship-DD0B78?style=for-the-badge&logo=starship&logoColor=white)
 
 
-https://github.com/user-attachments/assets/d5d18d40-f109-4ff6-b991-87b0a52fd468
+<img width="1920" alt="Gemini_Generated_Image_73973d917be2e18f-Photoroom" src="https://github.com/user-attachments/assets/69935618-1bd3-481a-9216-d0377f6a96cd" />
 
 
 </div>
