@@ -26,11 +26,16 @@ https://github.com/user-attachments/assets/d5d18d40-f109-4ff6-b991-87b0a52fd468
   - [🔌 2. Flash and Boot](#-2-flash-and-boot)
   - [🧰 3. Install](#-3-install)
 - [🎨 Post-Install Setup](#-post-install-setup)
-  - [🐱 Kitty](#-kitty)
-  - [🐟 Fish Shell](#-fish-shell)
-  - [🚀 Starship Prompt](#-starship-prompt)
-  - [📊 Fastfetch Config](#-fastfetch-config)
-  - [🌀 Zen Browser Permissions](#-zen-browser-permissions)
+  - [📥 1. Clone the Repository](#-1-clone-the-repository)
+  - [🪟 2. Hyprland](#-2-hyprland)
+  - [🧩 3. Quickshell](#-3-quickshell)
+  - [🌄 4. Wallpapers](#-4-wallpapers)
+  - [🐱 5. Kitty](#-5-kitty)
+  - [🐟 6. Fish Shell](#-6-fish-shell)
+  - [🚀 7. Starship Prompt](#-7-starship-prompt)
+  - [📊 8. Fastfetch](#-8-fastfetch)
+  - [💡 9. Luciole](#-9-luciole)
+  - [🌀 10. Zen Browser Permissions](#-10-zen-browser-permissions)
 
 ---
 
@@ -53,7 +58,7 @@ https://github.com/user-attachments/assets/d5d18d40-f109-4ff6-b991-87b0a52fd468
 
 ### 📦 1. Recombine the ISO
 
-The ISO is distributed in **three parts**. Download all of them into `~/Downloads`, then join them back together:
+The ISO is distributed in **three parts**. Download all of them into `~/Downloads`, then join them:
 
 ```bash
 cd ~/Downloads
@@ -61,11 +66,11 @@ cat Archains.part.0 Archains.part.1 Archains.part.2 > Archains.iso
 ```
 
 > [!IMPORTANT]
-> Make sure all three parts are fully downloaded and kept in the same folder, or the recombined ISO won't boot.
+> Make sure all three parts are fully downloaded and in the same folder, or the ISO won't boot.
 
 ### 🔌 2. Flash and Boot
 
-Flash `Archains.iso` to a USB drive with your preferred tool, then boot from the drive:
+Flash `Archains.iso` to a USB drive with your preferred tool, then boot from it:
 
 - 🔥 [balenaEtcher](https://etcher.balena.io/)
 - 🧷 [Ventoy](https://www.ventoy.net/)
@@ -86,7 +91,9 @@ sudo eggs sysinstall krill
 
 ## 🎨 Post-Install Setup
 
-### Cloning Repository 
+Follow these steps in order. Any existing config is backed up with a timestamp before the new one is copied.
+
+### 📥 1. Clone the Repository
 
 Run:
 
@@ -95,6 +102,7 @@ git clone https://github.com/ClashMaster316/Archain-OS.git
 ```
 
 Username:
+
 ```
 ClashMaster316
 ```
@@ -105,39 +113,42 @@ Password:
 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
 ```
 
-### Hyprland
+### 🪟 2. Hyprland
 
-Run:
+Copy the Hyprland config:
+
 ```bash
 [ -e ~/.config/hypr ] && mv ~/.config/hypr ~/.config/hypr.bak-$(date +%s)
   cp -r ~/Archain-OS/hypr ~/.config/
 ```
 
-### Quickshell
+### 🧩 3. Quickshell
 
-Run:
+Copy the Quickshell config:
+
 ```bash
 [ -e ~/.config/quickshell ] && mv ~/.config/quickshell ~/.config/quickshell.bak-$(date +%s)
   cp -r ~/Archain-OS/quickshell ~/.config/
 ```
 
-### Wallpaper
+### 🌄 4. Wallpapers
 
-Run:
+Copy the wallpapers to your Pictures folder:
+
 ```bash
 cp -r ~/Archain-OS/Wallpapers/ ~/Pictures/
 ```
 
-### 🐱 Kitty
+### 🐱 5. Kitty
 
-Run:
+Copy the Kitty config:
 
 ```bash
 [ -e ~/.config/kitty ] && mv ~/.config/kitty ~/.config/kitty.bak-$(date +%s) \
   cp -r ~/Archain-OS/kitty ~/.config
 ```
 
-### 🐟 Fish Shell
+### 🐟 6. Fish Shell
 
 Set Fish as your default shell:
 
@@ -145,17 +156,17 @@ Set Fish as your default shell:
 sudo chsh -s /usr/bin/fish
 ```
 
-
 > [!TIP]
 > Log out and back in for the new default shell to take effect.
 
-Run:
+Copy the Fish config:
+
 ```fish
 [ -e ~/.config/fish ] && mv ~/.config/fish ~/.config/fish.bak-$(date +%s) \
   cp -r ~/Archain-OS/fish ~/.config
 ```
 
-### 🚀 Starship Prompt
+### 🚀 7. Starship Prompt
 
 Install [Starship](https://starship.rs):
 
@@ -163,39 +174,38 @@ Install [Starship](https://starship.rs):
 curl -sS https://starship.rs/install.sh | sh
 ```
 
-Then enable it in Fish by adding this line to `~/.config/fish/config.fish`:
+Then enable it by adding this line to `~/.config/fish/config.fish`:
 
 ```fish
 starship init fish | source
 ```
 
-### 📊 Fastfetch Config
+### 📊 8. Fastfetch
 
-Run:
+Copy the Fastfetch config:
+
 ```fish
 [ -e ~/.config/fastfetch ] && mv ~/.config/fastfetch ~/.config/fastfetch.bak-$(date +%s)
   cp -r ~/Archain-OS/fastfetch ~/.config/
 ```
 
 > [!NOTE]
-> The icons in the config use [Nerd Font](https://www.nerdfonts.com/) glyphs, so make sure your terminal font is a Nerd Font or they'll show as empty boxes.
+> The icons use [Nerd Font](https://www.nerdfonts.com/) glyphs. Set your terminal font to a Nerd Font, or they'll show as empty boxes.
 
-Run `fastfetch` to see the result. 🎉
+Run `fastfetch` to see the result.
 
-### Luciole
-Run:
+### 💡 9. Luciole
+
+Copy the Luciole config:
+
 ```fish
 [ -e ~/.config/luciole ] && mv ~/.config/luciole ~/.config/luciole.bak-$(date +%s)
   cp -r ~/Archain-OS/luciole ~/.config/
 ```
 
-### 🌀 Zen Browser Permissions
+### 🌀 10. Zen Browser Permissions
 
-If Zen Browser says files are downloaded but they don't appear in your Downloads folder, it may be a **Flatpak filesystem permission** issue.
-
-#### 🩹 Solution
-
-Run this command in your terminal:
+If Zen Browser says files were downloaded but they aren't in your Downloads folder, run:
 
 ```fish
 flatpak override --user --filesystem=xdg-download:rw app.zen_browser.zen
@@ -206,16 +216,10 @@ flatpak override --user \
         app.zen_browser.zen
 ```
 
-This grants Zen Browser read and write access to your **Downloads folder only**.
+Restart Zen Browser afterwards.
 
-#### 📝 Notes
-
-- ✅ Only grants access to your Downloads folder
-- ❌ Does **not** grant access to your entire home directory
-- ❌ Does **not** grant access to all files and folders
-- 🔄 Restart Zen Browser after running the command
-
-That's it! Your downloads should now appear in your normal Downloads folder. 🎉
+> [!NOTE]
+> This grants read and write access to your Downloads folder only, not the rest of your home directory.
 
 ---
 
@@ -224,4 +228,3 @@ That's it! Your downloads should now appear in your normal Downloads folder. �
 Made with ⛓️ for Chains
 
 </div>
-
