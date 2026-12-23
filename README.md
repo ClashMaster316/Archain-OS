@@ -239,12 +239,6 @@ Install [Starship](https://starship.rs):
 curl -sS https://starship.rs/install.sh | sh
 ```
 
-Then enable it by adding this line to `~/.config/fish/config.fish`:
-
-```fish
-starship init fish | source
-```
-
 ### 📊 8. Fastfetch
 
 Copy the Fastfetch config:
