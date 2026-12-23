@@ -197,7 +197,7 @@ Copy the Quickshell config:
 Copy the wallpapers to your Pictures folder:
 
 ```bash
-cp -r ~/Archain-OS/Wallpapers/ ~/Pictures/
+cp -r ~/Archain-OS/Wallpapers/ ~/Pictures/Wallpapers/
 ```
 
 ### 🐱 5. Kitty
