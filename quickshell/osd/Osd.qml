@@ -237,7 +237,7 @@ Scope {
             width: slot + root.padding * 2
             height: root.padding * 2 + slot + gap + root.barHeight
             // concentric corners: card radius = inner radius (half the icon slot) + padding
-                radius: slot / 2 + root.padding
+            radius: slot / 2 + root.padding
             color: Theme.glass
             border.width: 1
             border.color: "#30ffffff"
