@@ -134,13 +134,7 @@ sudo pacman -S --needed \
   wl-clipboard cliphist xdg-utils \
   grim slurp jq wf-recorder satty libnotify \
   hyprpicker awww gammastep \
-  kitty git
-```
-
-Recommended Extras:
-
-```bash
-sudo pacman -S --needed \
+  kitty git unicode-emoji noto-fonts-emoji \
   hypridle hyprpolkitagent \
   xdg-desktop-portal-hyprland xdg-desktop-portal-gtk \
   noto-fonts noto-fonts-emoji noto-fonts-cjk \
