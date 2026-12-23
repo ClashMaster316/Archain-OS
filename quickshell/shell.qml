@@ -6,11 +6,11 @@ import Quickshell.Io
 import Quickshell.Services.Notifications
 import Quickshell.Wayland
 import "applauncher"
+import "battery"
 import "lockscreen"
 import "osd"
-import "toasts"
 import "powermenu"
-import "battery"
+import "toasts"
 
 ShellRoot {
     // is the popup window mapped
@@ -48,6 +48,8 @@ ShellRoot {
     property int shotDelay: 0
     // Color picker: what a pick copies to the clipboard (hex | rgb | hsl)
     property string colorFormat: "hex"
+    // Do Not Disturb, remembered in a file so it survives restarts
+    property bool dnd: dndFile.text().trim() === "1"
     // ── Popup look (one place for every popup) ──────────────────────
     // Space between the card edge and the popup content
     readonly property int popupPadding: 16
@@ -75,6 +77,14 @@ ShellRoot {
     // Notification list (the server below fills it)
     property alias notifFeed: feedModel
     readonly property int notifCount: feedModel.count
+
+    function toggleDnd() {
+        dnd = !dnd;
+        dndFile.setText(dnd ? "1" : "0");
+        if (dnd)
+            toasts.hide();
+
+    }
 
     function lockScreen() {
         activePopup = "";
@@ -194,6 +204,14 @@ ShellRoot {
         }
     }
 
+    FileView {
+        id: dndFile
+
+        path: Quickshell.env("HOME") + "/.cache/quickshell/dnd"
+        blockLoading: true
+        printErrors: false
+    }
+
     Timer {
         id: morphTimer
 
@@ -240,7 +258,6 @@ ShellRoot {
     }
 
     BatteryWatch {
-        
     }
 
     ListModel {
@@ -294,7 +311,7 @@ ShellRoot {
                 toasts.remove(nid);
                 return root.feedRemove(nid);
             });
-            if (!n.lastGeneration && !lockscreen.locked && root.activePopup !== "notifications")
+            if (!n.lastGeneration && !lockscreen.locked && root.activePopup !== "notifications" && (!root.dnd || Number(n.urgency) === 2))
                 toasts.show(Object.assign({
             }, feedModel.get(0)));
 
@@ -859,11 +876,11 @@ ShellRoot {
             // (scroll up = previous, scroll down = next; works collapsed or expanded)
             WheelHandler {
                 id: wsWheel
-                acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad
 
                 property real acc: 0 // collects wheel movement (one mouse notch = 120)
                 property int pending: -1 // workspace we last asked for, until Hyprland catches up
 
+                acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad
                 onWheel: (event) => {
                     acc += event.angleDelta.y;
                     const steps = Math.trunc(acc / 120);
