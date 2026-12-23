@@ -134,7 +134,7 @@ sudo pacman -Syu --needed \
   wl-clipboard cliphist xdg-utils libnotify jq \
   grim slurp wf-recorder satty hyprpicker awww gammastep \
   kitty fish starship fastfetch luciole flatpak \
-  git github-cli base-devel \
+  git github-cli base-devel imagemagick \
   ttf-jetbrains-mono ttf-jetbrains-mono-nerd gnu-free-fonts \
   noto-fonts noto-fonts-cjk noto-fonts-emoji unicode-emoji
 ```
