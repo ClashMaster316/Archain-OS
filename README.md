@@ -92,10 +92,6 @@ sudo eggs sysinstall krill
 
 Follow these steps in order. Any existing config is backed up with a timestamp before the new one is copied.
 
-### 📥 1. Clone the Repository
-
-
-
 **INSTALLING PACKAGES**
 
 Update the system:
@@ -144,6 +140,8 @@ systemctl --user enable --now pipewire pipewire-pulse wireplumber
 
 ---
 
+
+### 📥 1. Clone the Repository
 
 Run:
 
