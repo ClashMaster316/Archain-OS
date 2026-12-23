@@ -106,6 +106,7 @@ hl.on("hyprland.start", function()
 	for _, cmd in ipairs(S.autostart) do
 		hl.exec_cmd(cmd)
 	end
+	hl.exec_cmd("hypridle")
 end)
 
 --------------------------------------------------------------------------------
