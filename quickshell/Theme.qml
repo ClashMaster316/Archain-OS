@@ -12,12 +12,12 @@ Singleton {
 
     // Pastel accents so the dark text drawn on top of them stays readable.
     readonly property var themes: [
-        { "name": "red",    "label": "Red",    "color": "#ff8585" },
-        { "name": "yellow", "label": "Yellow", "color": "#ffe27a" },
+        { "name": "white", "label": "White", "color": "#ffffff" },
         { "name": "blue",   "label": "Blue",   "color": "#8ab8ff" },
-        { "name": "purple", "label": "Purple", "color": "#c4a1ff" },
+        { "name": "green",  "label": "Green",  "color": "#8ff0a4" },
         { "name": "orange", "label": "Orange", "color": "#ffb070" },
-        { "name": "green",  "label": "Green",  "color": "#8ff0a4" }
+        { "name": "purple", "label": "Purple", "color": "#c4a1ff" },
+        { "name": "red",    "label": "Red",    "color": "#ff8585" }
     ]
 
     property string current: "blue"
