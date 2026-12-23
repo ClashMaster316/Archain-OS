@@ -73,6 +73,41 @@ Item {
             }
         }
 
+        // Do Not Disturb: no toasts, but everything still lands in this list
+        Rectangle {
+            readonly property bool on: panel.shell ? panel.shell.dnd : false
+
+            anchors.right: clearBtn.left
+            anchors.rightMargin: 8
+            anchors.verticalCenter: parent.verticalCenter
+            width: 34
+            height: 34
+            radius: 17
+            color: on ? Theme.accent : (dndMouse.containsMouse ? Theme.glassHover : Theme.glassDark)
+            border.width: 1
+            border.color: on ? Theme.accent : "#1affffff"
+            scale: dndMouse.pressed ? 0.92 : 1.0
+
+            Behavior on color { ColorAnimation { duration: 160 } }
+            Behavior on scale { NumberAnimation { duration: 180; easing.type: Easing.OutBack } }
+
+            Text {
+                anchors.centerIn: parent
+                text: parent.on ? "\uf1f6" : "\uf0f3"      // crossed-out bell when on
+                color: parent.on ? "#0e0e0e" : "#ffffff"
+                font.family: "JetBrainsMono Nerd Font"
+                font.pixelSize: 13
+            }
+
+            MouseArea {
+                id: dndMouse
+                anchors.fill: parent
+                hoverEnabled: true
+                cursorShape: Qt.PointingHandCursor
+                onClicked: if (panel.shell) panel.shell.toggleDnd()
+            }
+        }
+
         // clear all
         Rectangle {
             id: clearBtn
