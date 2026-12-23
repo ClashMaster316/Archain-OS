@@ -125,20 +125,32 @@ sudo pacman -Syu
 Required Packages:
 
 ```bash
-sudo pacman -S --needed \
-  quickshell hyprland \
-  qt6-declarative qt6-wayland qt6-svg qt6-imageformats \
-  ttf-jetbrains-mono ttf-jetbrains-mono-nerd \
-  pipewire pipewire-pulse wireplumber upower \
-  networkmanager bluez bluez-utils brightnessctl power-profiles-daemon \
-  wl-clipboard cliphist xdg-utils \
-  grim slurp jq wf-recorder satty libnotify \
-  hyprpicker awww gammastep \
-  kitty git unicode-emoji noto-fonts-emoji \
-  hypridle hyprpolkitagent \
+sudo pacman -Syu --needed \
+  hyprland quickshell hypridle hyprpolkitagent \
   xdg-desktop-portal-hyprland xdg-desktop-portal-gtk \
-  noto-fonts noto-fonts-emoji noto-fonts-cjk \
-  fish fastfetch 
+  qt6-declarative qt6-wayland qt6-svg qt6-imageformats \
+  pipewire pipewire-pulse wireplumber upower playerctl \
+  networkmanager bluez bluez-utils brightnessctl power-profiles-daemon \
+  wl-clipboard cliphist xdg-utils libnotify jq \
+  grim slurp wf-recorder satty hyprpicker awww gammastep \
+  kitty fish starship fastfetch luciole flatpak \
+  git github-cli base-devel \
+  ttf-jetbrains-mono ttf-jetbrains-mono-nerd gnu-free-fonts \
+  noto-fonts noto-fonts-cjk noto-fonts-emoji unicode-emoji
+```
+
+AUR Packages:
+
+```bash
+git clone https://aur.archlinux.org/yay-bin.git ~/yay-bin &&
+cd ~/yay-bin && makepkg -si && cd ~
+yay -S --needed vscodium-bin bibata-cursor-theme-bin
+```
+
+Zen-Browser:
+```bash
+flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+flatpak install flathub app.zen_browser.zen
 ```
 
 Enable Services:
