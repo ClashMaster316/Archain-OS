@@ -261,6 +261,19 @@ Scope {
         current = 0;
     }
 
+    // The desktop entries load in the background, so the list can still be empty
+    // the first time. Ask for it at startup and refresh when it arrives.
+    Component.onCompleted: prepare()
+
+    Connections {
+        target: DesktopEntries.applications
+
+        function onValuesChanged() {
+            root.prepare();
+            root.search();
+        }
+    }
+
     onQueryChanged: search()
     onUsageChanged: search()
 
@@ -456,7 +469,9 @@ Scope {
             width: 640
             height: pad * 2 + searchH + (rows > 0 ? 10 + listH : 0)
             x: Math.round((parent.width - width) / 2)
-            y: Math.round(parent.height * 0.16) - (1 - Math.min(1, root.progress)) * 16
+            // centered using the full-list height, so the search box doesn't jump while you type
+            readonly property int fullH: pad * 2 + searchH + 10 + root.visibleRows * (rowH + rowGap) - rowGap
+            y: Math.round((parent.height - fullH) / 2) - (1 - Math.min(1, root.progress)) * 16
             radius: 24
             color: Theme.glass
             border.width: 1
