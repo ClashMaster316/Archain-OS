@@ -128,9 +128,9 @@ Copy the Hyprland config:
 ### 🧩 3. Quickshell
 
 
-
-https://github.com/user-attachments/assets/d8e371c4-f3cb-4931-a181-fe70d71d74d4
-
+<p align="center">
+<video width="800" src="https://github.com/user-attachments/assets/d8e371c4-f3cb-4931-a181-fe70d71d74d4" />
+</p>
 
 
 Copy the Quickshell config:
