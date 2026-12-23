@@ -156,8 +156,8 @@ cp -r ~/Archain-OS/Wallpapers/ ~/Pictures/
 Copy the Kitty config:
 
 ```bash
-[ -e ~/.config/kitty ] && mv ~/.config/kitty ~/.config/kitty.bak-$(date +%s) \
-  cp -r ~/Archain-OS/kitty ~/.config
+[ -e ~/.config/kitty ] && mv ~/.config/kitty ~/.config/kitty.bak-$(date +%s)
+cp -r ~/Archain-OS/kitty ~/.config/
 ```
 
 ### 🐟 6. Fish Shell
@@ -174,8 +174,8 @@ sudo chsh -s /usr/bin/fish
 Copy the Fish config:
 
 ```fish
-[ -e ~/.config/fish ] && mv ~/.config/fish ~/.config/fish.bak-$(date +%s) \
-  cp -r ~/Archain-OS/fish ~/.config
+[ -e ~/.config/fish ] && mv ~/.config/fish ~/.config/fish.bak-$(date +%s)
+cp -r ~/Archain-OS/fish ~/.config/
 ```
 
 ### 🚀 7. Starship Prompt
