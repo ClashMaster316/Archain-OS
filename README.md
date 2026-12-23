@@ -94,25 +94,7 @@ Follow these steps in order. Any existing config is backed up with a timestamp b
 
 ### 📥 1. Clone the Repository
 
-Run:
 
-```bash
-git clone https://github.com/ClashMaster316/Archain-OS.git
-```
-
-Username:
-
-```
-ClashMaster316
-```
-
-Password:
-
-```
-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
-```
-
----
 
 **INSTALLING PACKAGES**
 
@@ -158,6 +140,27 @@ Enable Services:
 ```bash
 sudo systemctl enable --now NetworkManager bluetooth power-profiles-daemon upower
 systemctl --user enable --now pipewire pipewire-pulse wireplumber
+```
+
+---
+
+
+Run:
+
+```bash
+git clone https://github.com/ClashMaster316/Archain-OS.git
+```
+
+Username:
+
+```
+ClashMaster316
+```
+
+Password:
+
+```
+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
 ```
 
 ### 🪟 2. Hyprland
