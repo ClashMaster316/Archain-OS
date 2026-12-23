@@ -31,7 +31,7 @@ S.programs = {
 	editor = "vscodium",
 	launcher = "qs ipc call launcher toggle", -- Quickshell app launcher
 	lock = "qs ipc call lock lock", -- Quickshell lock screen
-	power_menu = "", -- empty = SUPER+X is not bound
+	power_menu = "qs ipc call power toggle", -- Quickshell power menu
 }
 
 -- Started once when Hyprland starts (order matters: wallpaper daemon first)
@@ -324,7 +324,7 @@ hl.window_rule({
 -- The shell animates its own bar, launcher and OSD. Turning Hyprland's layer
 -- animation off for them avoids two animations fighting each other.
 
-for _, ns in ipairs({ "clock-action-pill", "app-launcher", "osd" }) do
+for _, ns in ipairs({ "clock-action-pill", "app-launcher", "osd", "power-menu", "toasts" }) do
 	hl.layer_rule({
 		name = "quickshell-no-anim-" .. ns,
 		match = { namespace = "^" .. ns .. "$" },
@@ -362,6 +362,9 @@ hl.bind(M .. " + L", hl.dsp.exec_cmd(P.lock))
 if P.power_menu ~= "" then
 	hl.bind(M .. " + X", hl.dsp.exec_cmd(P.power_menu))
 end
+hl.bind(M .. " + period", hl.dsp.exec_cmd("qs ipc call launcher emoji"))
+hl.bind(M .. " + V", hl.dsp.exec_cmd("qs ipc call launcher clipboard"))
+hl.bind(M .. " + Tab", hl.dsp.exec_cmd("qs ipc call launcher windows"))
 
 -- 8b. Session -----------------------------------------------------------------
 hl.bind(
