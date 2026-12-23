@@ -130,6 +130,43 @@ Copy the Hyprland config:
 
 https://github.com/user-attachments/assets/d8e371c4-f3cb-4931-a181-fe70d71d74d4
 
+Update the system:
+
+```bash
+sudo pacman -Syu
+```
+
+Required Packages:
+
+```bash
+sudo pacman -S --needed \
+  quickshell hyprland \
+  qt6-declarative qt6-wayland qt6-svg qt6-imageformats \
+  ttf-jetbrains-mono ttf-jetbrains-mono-nerd \
+  pipewire pipewire-pulse wireplumber upower \
+  networkmanager bluez bluez-utils brightnessctl power-profiles-daemon \
+  wl-clipboard cliphist xdg-utils \
+  grim slurp jq wf-recorder satty libnotify \
+  hyprpicker awww gammastep \
+  kitty git
+```
+
+Recommended Extras:
+
+```bash
+sudo pacman -S --needed \
+  hypridle hyprpolkitagent \
+  xdg-desktop-portal-hyprland xdg-desktop-portal-gtk \
+  noto-fonts noto-fonts-emoji noto-fonts-cjk \
+  fish fastfetch github-cli
+```
+
+Enable Services:
+
+```bash
+sudo systemctl enable --now NetworkManager bluetooth power-profiles-daemon upower
+systemctl --user enable --now pipewire pipewire-pulse wireplumber
+```
 
 Copy the Quickshell config:
 
