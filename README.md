@@ -112,23 +112,9 @@ Password:
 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
 ```
 
-### 🪟 2. Hyprland
+---
 
-<p align="center">
-<img width="500"  alt="Screenshot_2026-12-22_21-52-27" src="https://github.com/user-attachments/assets/3133171f-c909-407a-9840-db8d413305b0" />
-</p>
-
-Copy the Hyprland config:
-
-```bash
-[ -e ~/.config/hypr ] && mv ~/.config/hypr ~/.config/hypr.bak-$(date +%s)
-  cp -r ~/Archain-OS/hypr ~/.config/
-```
-
-### 🧩 3. Quickshell
-
-
-https://github.com/user-attachments/assets/d8e371c4-f3cb-4931-a181-fe70d71d74d4
+**INSTALLING PACKAGES**
 
 Update the system:
 
@@ -167,6 +153,26 @@ Enable Services:
 sudo systemctl enable --now NetworkManager bluetooth power-profiles-daemon upower
 systemctl --user enable --now pipewire pipewire-pulse wireplumber
 ```
+
+### 🪟 2. Hyprland
+
+<p align="center">
+<img width="500"  alt="Screenshot_2026-12-22_21-52-27" src="https://github.com/user-attachments/assets/3133171f-c909-407a-9840-db8d413305b0" />
+</p>
+
+Copy the Hyprland config:
+
+```bash
+[ -e ~/.config/hypr ] && mv ~/.config/hypr ~/.config/hypr.bak-$(date +%s)
+  cp -r ~/Archain-OS/hypr ~/.config/
+```
+
+### 🧩 3. Quickshell
+
+
+https://github.com/user-attachments/assets/d8e371c4-f3cb-4931-a181-fe70d71d74d4
+
+
 
 Copy the Quickshell config:
 
