@@ -237,7 +237,7 @@ Scope {
             width: slot + root.padding * 2
             height: root.padding * 2 + slot + gap + root.barHeight
             // concentric corners: card radius = inner radius (half the icon slot) + padding
-            radius: slot / 2 + root.padding
+                radius: slot / 2 + root.padding
             color: Theme.glass
             border.width: 1
             border.color: "#30ffffff"
@@ -276,13 +276,18 @@ Scope {
                 }
             }
 
+            TextMetrics {
+                id: iconInk
+                font: icon.font
+                text: icon.text
+            }
+
             Text {
                 id: icon
-                x: root.padding
+                // center the drawn glyph, not the space the font reserves for it
+                x: card.width / 2 - (iconInk.tightBoundingRect.x + iconInk.tightBoundingRect.width / 2)
                 y: root.padding
-                width: card.slot
                 height: card.slot
-                horizontalAlignment: Text.AlignHCenter
                 verticalAlignment: Text.AlignVCenter
                 text: root.iconGlyph
                 color: root.muted ? "#888888" : Theme.accent
