@@ -138,7 +138,7 @@ sudo pacman -S --needed \
   hypridle hyprpolkitagent \
   xdg-desktop-portal-hyprland xdg-desktop-portal-gtk \
   noto-fonts noto-fonts-emoji noto-fonts-cjk \
-  fish fastfetch github-cli
+  fish fastfetch 
 ```
 
 Enable Services:
