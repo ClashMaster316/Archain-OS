@@ -221,7 +221,7 @@ cp -r ~/Archain-OS/kitty ~/.config/
 Set Fish as your default shell:
 
 ```bash
-sudo chsh -s /usr/bin/fish
+chsh -s /usr/bin/fish
 ```
 
 > [!TIP]
