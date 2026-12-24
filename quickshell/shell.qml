@@ -7,8 +7,10 @@ import Quickshell.Services.Notifications
 import Quickshell.Wayland
 import "applauncher"
 import "battery"
+import "island"
 import "lockscreen"
 import "osd"
+import "overview"
 import "powermenu"
 import "toasts"
 
@@ -275,6 +277,9 @@ ShellRoot {
         onLockRequested: root.lockScreen()
     }
 
+    Overview {
+    }
+
     NotificationServer {
         id: notifServer
 
@@ -427,7 +432,7 @@ ShellRoot {
             // page size per popup
             readonly property int controlContentH: (root.shownPopup === "control-panel" && contentLoader.item) ? Math.min(640, Math.round(contentLoader.item.implicitHeight)) : 338
             readonly property int pageW: ({
-                "calendar": 640,
+                "calendar": 460,
                 "control-panel": 600,
                 "wallpaper": 560,
                 "notifications": 380,
@@ -436,7 +441,7 @@ ShellRoot {
                 "color-picker": 560
             })[root.shownPopup] || 300
             readonly property int pageH: ({
-                "calendar": 340,
+                "calendar": 250,
                 "control-panel": controlContentH,
                 "wallpaper": 456,
                 "notifications": 440,
@@ -743,392 +748,41 @@ ShellRoot {
 
         // ── Workspace pill (left of the clock pill) ─────────────────
         Rectangle {
-            id: workspacePill
+            id: islandPill
 
-            readonly property int total: 10 // workspaces 1..total
-            readonly property int alwaysShown: 5 // 1..alwaysShown are always visible; the rest only while they have windows
-            // One shape per workspace. The list repeats, so 6 = triangle, 7 = square, 8 = star, ...
-            // Available: triangle, square, star, circle, diamond, hexagon
-            readonly property var shapeNames: ["triangle", "square", "star", "circle", "diamond"]
-            readonly property int shapeSize: 12 // base size of each shape
-            readonly property int slotWidth: 26 // shape + gap; also the click area
-            readonly property int dividerSlot: 10 // room the divider takes between the two groups
-            readonly property int edgePadding: 13
-            readonly property real strokeW: 1.6
-            property bool expanded: wsHover.hovered
-            readonly property int focusedId: Hyprland.focusedWorkspace ? Hyprland.focusedWorkspace.id : -1
-            readonly property int collapsedWidth: 32
-            readonly property int visibleCount: countShown()
-            readonly property bool showDivider: anyExtraShown() // any of 6..10 visible?
-            readonly property int expandedWidth: visibleCount * slotWidth + (showDivider ? dividerSlot : 0) + edgePadding * 2
-
-            // does Hyprland currently have this workspace (it has windows, or you're on it)?
-            // Hyprland drops empty workspaces, so this doubles as "has windows".
-            function hasWorkspace(wsId) {
-                const list = Hyprland.workspaces.values;
-                for (let i = 0; i < list.length; i++) {
-                    if (list[i].id === wsId)
-                        return true;
-
-                }
-                return false;
-            }
-
-            // is this workspace's shape visible right now?
-            function isShown(wsId) {
-                return wsId <= alwaysShown || wsId === focusedId || hasWorkspace(wsId);
-            }
-
-            function countShown() {
-                let n = 0;
-                for (let id = 1; id <= total; id++) {
-                    if (isShown(id))
-                        n++;
-
-                }
-                return n;
-            }
-
-            function anyExtraShown() {
-                for (let id = alwaysShown + 1; id <= total; id++) {
-                    if (isShown(id))
-                        return true;
-
-                }
-                return false;
-            }
-
-            function shownIds() {
-                const out = [];
-                for (let id = 1; id <= total; id++) {
-                    if (isShown(id))
-                        out.push(id);
-
-                }
-                return out;
-            }
-
-            // SVG path for a shape that fits inside an (s x s) box, with room for the stroke
-            function shapePath(kind, s, sw) {
-                const c = s / 2;
-                const w = s - sw;
-                const poly = (pts) => {
-                    return "M " + pts.map((p) => {
-                        return p[0].toFixed(2) + " " + p[1].toFixed(2);
-                    }).join(" L ") + " Z";
-                };
-                if (kind === "triangle") {
-                    const top = sw / 2 + w * 0.06;
-                    const bot = top + w * 0.88;
-                    return poly([[c, top], [s - sw / 2, bot], [sw / 2, bot]]);
-                }
-                if (kind === "square") {
-                    const h = w * 0.41;
-                    return poly([[c - h, c - h], [c + h, c - h], [c + h, c + h], [c - h, c + h]]);
-                }
-                if (kind === "diamond") {
-                    const h = w * 0.54;
-                    return poly([[c, c - h], [c + h, c], [c, c + h], [c - h, c]]);
-                }
-                if (kind === "hexagon") {
-                    const pts = [];
-                    for (let k = 0; k < 6; k++) {
-                        const a = -Math.PI / 2 + k * Math.PI / 3;
-                        pts.push([c + w * 0.52 * Math.cos(a), c + w * 0.52 * Math.sin(a)]);
-                    }
-                    return poly(pts);
-                }
-                if (kind === "star") {
-                    const outer = w * 0.56;
-                    const inner = outer * 0.48;
-                    const pts = [];
-                    for (let k = 0; k < 10; k++) {
-                        const a = -Math.PI / 2 + k * Math.PI / 5;
-                        const rad = (k % 2 === 0) ? outer : inner;
-                        // small downward shift so the star looks vertically centered
-                        pts.push([c + rad * Math.cos(a), c + outer * 0.09 + rad * Math.sin(a)]);
-                    }
-                    return poly(pts);
-                }
-                // circle (also the fallback)
-                const rc = w / 2;
-                return "M " + (c - rc) + " " + c + " A " + rc + " " + rc + " 0 1 0 " + (c + rc) + " " + c + " A " + rc + " " + rc + " 0 1 0 " + (c - rc) + " " + c + " Z";
-            }
+            readonly property bool active: island.mode !== "clock"
 
             // sits to the left of the clock pill and follows it when it expands
             anchors.right: clockActionPill.left
             anchors.rightMargin: 10
             anchors.top: clockActionPill.top
-            anchors.topMargin: 2
-            width: expanded ? expandedWidth : collapsedWidth
-            height: 32
-            radius: height / 2
+            width: active ? island.implicitWidth + 32 : 0
+            visible: width > 1
+            opacity: active ? 1 : 0
+            height: 36
+            radius: 18
             color: Theme.glass
             border.color: "#30ffffff"
             border.width: 1
             clip: true
 
-            HoverHandler {
-                id: wsHover
-            }
-
-            // scroll over the pill to step through the visible workspaces
-            // (scroll up = previous, scroll down = next; works collapsed or expanded)
-            WheelHandler {
-                id: wsWheel
-
-                property real acc: 0 // collects wheel movement (one mouse notch = 120)
-                property int pending: -1 // workspace we last asked for, until Hyprland catches up
-
-                acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad
-                onWheel: (event) => {
-                    acc += event.angleDelta.y;
-                    const steps = Math.trunc(acc / 120);
-                    if (steps === 0)
-                        return ;
-
-                    acc -= steps * 120;
-                    const ids = workspacePill.shownIds();
-                    if (ids.length === 0)
-                        return ;
-
-                    const cur = pending > 0 ? pending : workspacePill.focusedId;
-                    const pos = Math.max(0, ids.indexOf(cur));
-                    const next = ids[Math.max(0, Math.min(ids.length - 1, pos - steps))];
-                    pendingReset.restart();
-                    if (next === cur)
-                        return ;
-
-                    pending = next;
-                    Hyprland.dispatch('hl.dsp.focus({ workspace = "' + next + '" })');
-                }
-            }
-
-            Timer {
-                id: pendingReset
-
-                interval: 300
-                onTriggered: wsWheel.pending = -1
-            }
-
-            // collapsed: a single dot
-            Rectangle {
-                anchors.centerIn: parent
-                width: 8
-                height: 8
-                radius: 4
-                color: Theme.accent
-                opacity: workspacePill.expanded ? 0 : 1
-                scale: workspacePill.expanded ? 0.4 : 1
-
-                Behavior on opacity {
-                    NumberAnimation {
-                        duration: 240
-                        easing.type: Easing.OutCubic
-                    }
-
-                }
-
-                Behavior on scale {
-                    NumberAnimation {
-                        duration: 280
-                        easing.type: Easing.OutCubic
-                    }
-
-                }
-
-            }
-
-            // expanded: one item per visible workspace
-            Row {
-                id: shapeRow
+            Island {
+                id: island
 
                 anchors.centerIn: parent
-                spacing: 0
-                opacity: workspacePill.expanded ? 1 : 0
+                width: implicitWidth
+            }
 
-                Repeater {
-                    model: workspacePill.total
+            // click: stop a recording, otherwise play / pause
+            MouseArea {
+                anchors.fill: parent
+                cursorShape: Qt.PointingHandCursor
+                onClicked: island.action()
+            }
 
-                    delegate: Item {
-                        id: wsItem
-
-                        readonly property int wsId: index + 1
-                        readonly property string kind: workspacePill.shapeNames[index % workspacePill.shapeNames.length]
-                        readonly property bool shown: workspacePill.isShown(wsId)
-                        readonly property bool isActive: workspacePill.focusedId === wsId
-                        readonly property bool isOccupied: workspacePill.hasWorkspace(wsId)
-                        readonly property bool hot: wsMouse.containsMouse && !isActive
-                        // active or has windows -> real shape; empty -> small grey dot
-                        readonly property bool showShape: isActive || isOccupied
-                        // the divider lives on the right edge of the last "always shown" workspace,
-                        // and only appears while any of the extra workspaces are visible
-                        readonly property bool hasDivider: wsId === workspacePill.alwaysShown && workspacePill.showDivider
-                        // accent for the current workspace, white for ones with windows
-                        readonly property color tint: isActive ? Theme.accent : "#ffffff"
-
-                        // hidden workspaces take no room; they slide open when they appear
-                        width: shown ? workspacePill.slotWidth + (hasDivider ? workspacePill.dividerSlot : 0) : 0
-                        height: workspacePill.height // full-height click target
-                        opacity: shown ? 1 : 0
-
-                        // divider between the first group and the extra workspaces
-                        Rectangle {
-                            x: wsItem.width - workspacePill.dividerSlot / 2 - width / 2
-                            anchors.verticalCenter: parent.verticalCenter
-                            width: 2
-                            height: 14
-                            radius: 1
-                            color: "#40ffffff"
-                            opacity: wsItem.hasDivider ? 1 : 0
-
-                            Behavior on opacity {
-                                NumberAnimation {
-                                    duration: 240
-                                    easing.type: Easing.OutCubic
-                                }
-
-                            }
-
-                        }
-
-                        // empty workspace: small grey dot (turns accent + grows on hover)
-                        Rectangle {
-                            // stays centered in the shape's own slot, even when the item grows to fit the divider
-                            anchors.verticalCenter: parent.verticalCenter
-                            anchors.horizontalCenter: parent.horizontalCenter
-                            anchors.horizontalCenterOffset: -Math.max(0, wsItem.width - workspacePill.slotWidth) / 2
-                            width: 5
-                            height: 5
-                            radius: 2.5
-                            color: wsItem.hot ? Theme.accent : "#666666"
-                            opacity: wsItem.showShape ? 0 : 1
-                            scale: (!wsItem.shown || wsItem.showShape) ? 0.4 : (wsItem.hot ? 1.5 : 1)
-
-                            Behavior on color {
-                                ColorAnimation {
-                                    duration: 220
-                                    easing.type: Easing.OutCubic
-                                }
-
-                            }
-
-                            Behavior on opacity {
-                                NumberAnimation {
-                                    duration: 240
-                                    easing.type: Easing.OutCubic
-                                }
-
-                            }
-
-                            Behavior on scale {
-                                NumberAnimation {
-                                    duration: 300
-                                    easing.type: Easing.OutCubic
-                                }
-
-                            }
-
-                        }
-
-                        // workspace with windows / current workspace: the shape
-                        Shape {
-                            id: wsGlyph
-
-                            anchors.verticalCenter: parent.verticalCenter
-                            anchors.horizontalCenter: parent.horizontalCenter
-                            anchors.horizontalCenterOffset: -Math.max(0, wsItem.width - workspacePill.slotWidth) / 2
-                            width: workspacePill.shapeSize
-                            height: workspacePill.shapeSize
-                            preferredRendererType: Shape.CurveRenderer
-                            opacity: wsItem.showShape ? 1 : 0
-                            scale: (!wsItem.shown || !wsItem.showShape) ? 0.4 : (wsItem.isActive ? 1.35 : (wsItem.hot ? 1.2 : 1))
-
-                            ShapePath {
-                                fillColor: wsItem.tint
-                                strokeColor: wsItem.tint
-                                strokeWidth: workspacePill.strokeW
-                                joinStyle: ShapePath.RoundJoin // softly rounded corners
-
-                                PathSvg {
-                                    path: workspacePill.shapePath(wsItem.kind, wsGlyph.width, workspacePill.strokeW)
-                                }
-
-                                Behavior on fillColor {
-                                    ColorAnimation {
-                                        duration: 220
-                                        easing.type: Easing.OutCubic
-                                    }
-
-                                }
-
-                                Behavior on strokeColor {
-                                    ColorAnimation {
-                                        duration: 220
-                                        easing.type: Easing.OutCubic
-                                    }
-
-                                }
-
-                            }
-
-                            Behavior on opacity {
-                                NumberAnimation {
-                                    duration: 240
-                                    easing.type: Easing.OutCubic
-                                }
-
-                            }
-
-                            Behavior on scale {
-                                NumberAnimation {
-                                    duration: 320
-                                    easing.type: Easing.OutCubic
-                                }
-
-                            }
-
-                        }
-
-                        // click area covers the shape's slot only (not the divider)
-                        MouseArea {
-                            id: wsMouse
-
-                            x: 0
-                            width: Math.min(wsItem.width, workspacePill.slotWidth)
-                            height: parent.height
-                            enabled: workspacePill.expanded && wsItem.shown
-                            hoverEnabled: true
-                            cursorShape: Qt.PointingHandCursor
-                            onClicked: Hyprland.dispatch('hl.dsp.focus({ workspace = "' + wsItem.wsId + '" })')
-                        }
-
-                        Behavior on width {
-                            NumberAnimation {
-                                duration: 380
-                                easing.type: Easing.OutCubic
-                            }
-
-                        }
-
-                        Behavior on opacity {
-                            NumberAnimation {
-                                duration: 240
-                                easing.type: Easing.OutCubic
-                            }
-
-                        }
-
-                    }
-
-                }
-
-                Behavior on opacity {
-                    NumberAnimation {
-                        duration: 280
-                        easing.type: Easing.OutCubic
-                    }
-
+            Behavior on opacity {
+                NumberAnimation {
+                    duration: 220
                 }
 
             }
@@ -1136,15 +790,8 @@ ShellRoot {
             Behavior on width {
                 NumberAnimation {
                     duration: 420
-                    easing.type: Easing.OutCubic
-                }
-
-            }
-
-            Behavior on color {
-                ColorAnimation {
-                    duration: 350
-                    easing.type: Easing.OutCubic
+                    easing.type: islandPill.active ? Easing.OutBack : Easing.OutCubic
+                    easing.overshoot: 1.1
                 }
 
             }
@@ -1156,7 +803,7 @@ ShellRoot {
             item: clockActionPill
 
             Region {
-                item: workspacePill
+                item: islandPill
             }
 
         }
@@ -1167,8 +814,8 @@ ShellRoot {
             radius: clockActionPill.radius
 
             Region {
-                item: workspacePill
-                radius: workspacePill.radius
+                item: islandPill
+                radius: islandPill.radius
             }
 
         }

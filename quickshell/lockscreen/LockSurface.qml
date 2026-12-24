@@ -2,7 +2,9 @@ import ".."
 import QtQuick
 import QtQuick.Effects
 import Quickshell
+import Quickshell.Services.Mpris
 import Quickshell.Services.UPower
+import Quickshell.Widgets
 
 Item {
     id: surface
@@ -12,7 +14,14 @@ Item {
 
     property bool ready: false
     readonly property bool hasText: context.currentText.length > 0
-    readonly property string userName: Quickshell.env("USER") || "user"
+    // the password pill only appears once you start typing (or PAM has something to say)
+    readonly property bool asking: hasText || context.busy || context.failed
+
+    // ── Music (MPRIS): the player that's playing, otherwise the first one ──
+    readonly property var player: {
+        const list = Mpris.players.values;
+        return list.find(p => p.isPlaying) || list[0] || null;
+    }
 
     // ── Battery (UPower) ────────────────────────────────────────────
     readonly property var bat: UPower.displayDevice
@@ -138,7 +147,7 @@ Item {
     Column {
         id: content
         anchors.centerIn: parent
-        anchors.verticalCenterOffset: -24
+        anchors.verticalCenterOffset: -60
         spacing: 0
         scale: (surface.ready && !surface.context.leaving) ? 1.0 : 0.96
 
@@ -154,8 +163,8 @@ Item {
             text: Qt.formatDateTime(clock.date, "HH:mm")
             color: "#ffffff"
             font.family: "JetBrains Mono"
-            font.pixelSize: 120
-            font.weight: 1500
+            font.pixelSize: Math.min(240, Math.round(surface.height * 0.15))
+            font.weight: Font.Black
         }
 
         Text {
@@ -163,10 +172,31 @@ Item {
             text: Qt.formatDateTime(clock.date, "dddd, d MMMM")
             color: "#b4b4b4"
             font.family: "JetBrains Mono"
-            font.pixelSize: 18
+            font.pixelSize: 22
         }
 
-        Item { width: 1; height: 44 }
+        Item { width: 1; height: 18 }
+
+        // how many notifications are waiting (the count only, nothing private)
+        Rectangle {
+            anchors.horizontalCenter: parent.horizontalCenter
+            height: 32
+            width: notifText.implicitWidth + 30
+            radius: 16
+            color: "#990e0e0e"
+            opacity: surface.context.notifCount > 0 ? 1 : 0
+
+            Text {
+                id: notifText
+                anchors.centerIn: parent
+                text: "\uf0f3   " + surface.context.notifCount + (surface.context.notifCount === 1 ? " notification" : " notifications")
+                color: "#ffffff"
+                font.family: "JetBrainsMono Nerd Font"
+                font.pixelSize: 12
+            }
+        }
+
+        Item { width: 1; height: 30 }
 
         // ── password pill (shakes when the password is wrong) ───────
         Item {
@@ -176,6 +206,12 @@ Item {
             height: 54
 
             property real shift: 0
+            // hidden until you type; keeps its space so the clock doesn't jump
+            opacity: surface.asking ? 1 : 0
+            scale: surface.asking ? 1 : 0.85
+
+            Behavior on opacity { NumberAnimation { duration: 180 } }
+            Behavior on scale { NumberAnimation { duration: 260; easing.type: Easing.OutBack } }
             transform: Translate { x: pillGroup.shift }
 
             SequentialAnimation {
@@ -342,6 +378,121 @@ Item {
 
                 Behavior on opacity { NumberAnimation { duration: 200 } }
             }
+
+            Text {
+                anchors.horizontalCenter: parent.horizontalCenter
+                y: -30
+                text: "Start typing to unlock"
+                color: "#8a8a8a"
+                font.family: "JetBrains Mono"
+                font.pixelSize: 13
+                opacity: surface.asking ? 0 : 1
+
+                Behavior on opacity { NumberAnimation { duration: 180 } }
+            }
+        }
+    }
+
+    // ════════════════════════════════════════════════════════════════
+    //  Music controls (only while a player exists)
+    // ════════════════════════════════════════════════════════════════
+    Rectangle {
+        anchors.horizontalCenter: parent.horizontalCenter
+        anchors.bottom: parent.bottom
+        anchors.bottomMargin: 80
+        visible: surface.player !== null
+        width: 440
+        height: 92
+        radius: 28
+        color: "#b30e0e0e"
+        border.width: 1
+        border.color: "#30ffffff"
+
+        ClippingRectangle {
+            id: art
+            x: 14
+            anchors.verticalCenter: parent.verticalCenter
+            width: 64
+            height: 64
+            radius: 16
+            color: "#26ffffff"
+
+            Text {
+                anchors.centerIn: parent
+                text: "\uf001"
+                color: Theme.accent
+                font.family: "JetBrainsMono Nerd Font"
+                font.pixelSize: 20
+            }
+
+            Image {
+                anchors.fill: parent
+                source: surface.player ? surface.player.trackArtUrl : ""
+                fillMode: Image.PreserveAspectCrop
+                asynchronous: true
+                sourceSize: Qt.size(128, 128)
+            }
+        }
+
+        Column {
+            x: 92
+            anchors.verticalCenter: parent.verticalCenter
+            width: parent.width - x - controls.width - 24
+            spacing: 4
+
+            Text {
+                width: parent.width
+                text: surface.player ? (surface.player.trackTitle || "Nothing playing") : ""
+                textFormat: Text.PlainText
+                elide: Text.ElideRight
+                color: "#ffffff"
+                font.family: "JetBrains Mono"
+                font.pixelSize: 13
+                font.weight: Font.DemiBold
+            }
+
+            Text {
+                width: parent.width
+                text: surface.player ? (surface.player.trackArtist || "") : ""
+                textFormat: Text.PlainText
+                elide: Text.ElideRight
+                color: "#aaaaaa"
+                font.family: "JetBrains Mono"
+                font.pixelSize: 11
+            }
+        }
+
+        Row {
+            id: controls
+            anchors.right: parent.right
+            anchors.rightMargin: 14
+            anchors.verticalCenter: parent.verticalCenter
+            spacing: 6
+
+                MediaButton {
+                    glyph: "\uf048"
+                    enabled: surface.player !== null && surface.player.canGoPrevious
+                    onPressed: {
+                        surface.player.previous();
+                        input.forceActiveFocus();
+                    }
+                }
+                MediaButton {
+                    glyph: surface.player && surface.player.isPlaying ? "\uf04c" : "\uf04b"
+                    enabled: surface.player !== null && surface.player.canTogglePlaying
+                    onPressed: {
+                        surface.player.togglePlaying();
+                        input.forceActiveFocus();
+                    }
+                }
+                MediaButton {
+                    glyph: "\uf051"
+                    enabled: surface.player !== null && surface.player.canGoNext
+                    onPressed: {
+                        surface.player.next();
+                        input.forceActiveFocus();
+                    }
+                }
         }
     }
 
