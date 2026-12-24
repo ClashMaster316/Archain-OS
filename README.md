@@ -289,6 +289,18 @@ Restart Zen Browser afterwards.
 
 ---
 
+### LazyVim 
+
+```fish
+git clone https://github.com/LazyVim/starter ~/.config/nvim
+```
+
+```fish
+rm -rf ~/.config/nvim/.git
+```
+
+---
+
 <div align="center">
 
 Made with ⛓️ for Chains
