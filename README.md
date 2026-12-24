@@ -114,7 +114,8 @@ sudo pacman -Syu --needed \
   kitty fish starship fastfetch luciole flatpak \
   git github-cli base-devel imagemagick \
   ttf-jetbrains-mono ttf-jetbrains-mono-nerd gnu-free-fonts \
-  noto-fonts noto-fonts-cjk noto-fonts-emoji unicode-emoji kdeconnect vscodium
+  noto-fonts noto-fonts-cjk noto-fonts-emoji unicode-emoji kdeconnect \
+  neovim
 ```
 
 AUR Packages:
