@@ -312,7 +312,7 @@ bash -c "$(curl -fsSL https://raw.githubusercontent.com/keyitdev/sddm-astronaut-
 ### 🧹 Removing Unwanted 🗑️
 
 ```fish
-sudo pacman -Rns dolphin vim htop
+sudo pacman -Rns dolphin vim htop dunst
 ```
 
 <div align="center">
