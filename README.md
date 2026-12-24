@@ -199,6 +199,7 @@ Copy the Quickshell config:
 Copy the wallpapers to your Pictures folder:
 
 ```bash
+mkdir -p ~/Pictures
 cp -r ~/Archain-OS/Wallpapers/ ~/Pictures/Wallpapers/
 ```
 
