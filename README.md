@@ -289,7 +289,7 @@ Restart Zen Browser afterwards.
 
 ---
 
-### LazyVim 
+### 11. LazyVim 
 
 ```fish
 git clone https://github.com/LazyVim/starter ~/.config/nvim
@@ -300,6 +300,12 @@ rm -rf ~/.config/nvim/.git
 ```
 
 ---
+
+### Removing Unwanted:
+
+```fish
+sudo pacman -Rns dolphin vim htop
+```
 
 <div align="center">
 
