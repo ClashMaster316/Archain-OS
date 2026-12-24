@@ -119,7 +119,7 @@ sudo pacman -Syu --needed \
   git github-cli base-devel imagemagick \
   ttf-jetbrains-mono ttf-jetbrains-mono-nerd gnu-free-fonts \
   noto-fonts noto-fonts-cjk noto-fonts-emoji unicode-emoji kdeconnect \
-  neovim
+  neovim mpv
 ```
 
 🌟 AUR Packages:
