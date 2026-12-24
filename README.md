@@ -301,6 +301,14 @@ rm -rf ~/.config/nvim/.git
 
 ---
 
+### 12. SDDM
+
+```bash
+bash -c "$(curl -fsSL https://raw.githubusercontent.com/keyitdev/sddm-astronaut-theme/master/setup.sh)"
+```
+
+---
+
 ### Removing Unwanted:
 
 ```fish
