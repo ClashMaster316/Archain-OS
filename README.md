@@ -10,7 +10,7 @@
 ![Fish](https://img.shields.io/badge/Fish_Shell-4AAE46?style=for-the-badge)
 ![Starship](https://img.shields.io/badge/Starship-DD0B78?style=for-the-badge&logo=starship&logoColor=white)
 
-<img width="960" alt="Archain desktop" src="https://github.com/user-attachments/assets/f091a76c-d5e0-4a65-be74-654bfd87e49a" />
+<img width="960" alt="Archain desktop" src="https://github.com/user-attachments/assets/dc7465be-3159-4c15-9356-e101c7af5d17" />
 
 </div>
 
