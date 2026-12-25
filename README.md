@@ -20,6 +20,7 @@
 
 - [✨ Features](#-features)
 - [⚡ Quick install](#-quick-install)
+- [🔧 Manual installation](#-manual-installation)
 - [💿 Installing from the ISO](#-installing-from-the-iso)
 - [⌨ Keybinds](#-keybinds)
 - [🎨 Extras](#-extras)
@@ -78,6 +79,90 @@ The installer:
 
 > [!IMPORTANT]
 > Needs Hyprland 0.55 or newer. Blur needs Hyprland 0.56+ and Quickshell 0.3+.
+
+---
+
+## 🔧 Manual installation
+
+The same steps as the installer, one at a time.
+
+### 1️⃣ Install packages
+
+```bash
+sudo pacman -Syu --needed \
+  hyprland quickshell hypridle hyprpolkitagent \
+  xdg-desktop-portal-hyprland xdg-desktop-portal-gtk \
+  qt6-declarative qt6-wayland qt6-svg qt6-imageformats \
+  pipewire pipewire-pulse wireplumber upower playerctl \
+  networkmanager bluez bluez-utils brightnessctl power-profiles-daemon \
+  wl-clipboard cliphist xdg-utils libnotify jq curl \
+  grim slurp wf-recorder satty hyprpicker awww gammastep \
+  kitty fish starship fastfetch luciole flatpak \
+  git github-cli base-devel imagemagick \
+  ttf-jetbrains-mono ttf-jetbrains-mono-nerd gnu-free-fonts \
+  noto-fonts noto-fonts-cjk noto-fonts-emoji unicode-emoji \
+  kdeconnect neovim mpv
+```
+
+### 2️⃣ AUR packages
+
+```bash
+git clone https://aur.archlinux.org/yay-bin.git ~/yay-bin &&
+cd ~/yay-bin && makepkg -si && cd ~
+yay -S --needed vscodium-bin bibata-cursor-theme-bin
+```
+
+### 3️⃣ Zen Browser
+
+```bash
+flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+flatpak install flathub app.zen_browser.zen
+flatpak override --user --filesystem=xdg-download:rw app.zen_browser.zen
+```
+
+### 4️⃣ Enable services
+
+```bash
+sudo systemctl enable --now NetworkManager bluetooth power-profiles-daemon upower
+systemctl --user enable --now pipewire pipewire-pulse wireplumber
+```
+
+### 5️⃣ Clone the repository
+
+```bash
+git clone https://github.com/ClashMaster316/Archain-OS.git ~/Archain-OS
+```
+
+### 6️⃣ Copy the configs
+
+Existing folders are renamed as backups first.
+
+```bash
+mkdir -p ~/.config
+for name in hypr quickshell kitty fish fastfetch luciole; do
+  if [ -e ~/.config/$name ] || [ -L ~/.config/$name ]; then
+    mv ~/.config/$name ~/.config/$name.bak-$(date +%s)
+  fi
+  cp -r ~/Archain-OS/$name ~/.config/
+done
+```
+
+Run this block in `bash`. If you're already using Fish, type `bash` first.
+
+### 7️⃣ Wallpapers
+
+```bash
+mkdir -p ~/Pictures/Wallpapers
+cp -r ~/Archain-OS/Wallpapers/. ~/Pictures/Wallpapers/
+```
+
+### 8️⃣ Set Fish as your shell
+
+```bash
+chsh -s /usr/bin/fish
+```
+
+Log out and back in for it to take effect.
 
 ---
 
