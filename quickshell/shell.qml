@@ -429,10 +429,6 @@ ShellRoot {
                 "icon": "\uf1de",
                 "actionId": "control-panel"
             }, {
-                "name": "Wallpaper Switcher",
-                "icon": "\uf03e",
-                "actionId": "wallpaper"
-            }, {
                 "name": "Notification Center",
                 "icon": "\uf0f3",
                 "actionId": "notifications"
