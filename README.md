@@ -2,7 +2,7 @@
 
 # ⛓️🐧✨ Archain ✨🐧⛓️
 
-### 🔥 A customized Arch Linux ISO with the Hyprland compositor, tailored for Chains 🔥
+### 🔥 A customized Arch Linux ISO with Hyprland and a hand-built Quickshell desktop, tailored for Chains 🔥
 
 ![Arch Linux](https://img.shields.io/badge/Arch_Linux-1793D1?style=for-the-badge&logo=arch-linux&logoColor=white)
 ![Hyprland](https://img.shields.io/badge/Hyprland-58E1FF?style=for-the-badge&logo=hyprland&logoColor=black)
@@ -10,315 +10,225 @@
 ![Fish](https://img.shields.io/badge/Fish_Shell-4AAE46?style=for-the-badge)
 ![Starship](https://img.shields.io/badge/Starship-DD0B78?style=for-the-badge&logo=starship&logoColor=white)
 
-<img width="960" alt="Screenshot_2026-12-22_22-22-32" src="https://github.com/user-attachments/assets/f091a76c-d5e0-4a65-be74-654bfd87e49a" />
-
-🌌 ⚡ 🪐 💫 🚀 💫 🪐 ⚡ 🌌
+<img width="960" alt="Archain desktop" src="https://github.com/user-attachments/assets/f091a76c-d5e0-4a65-be74-654bfd87e49a" />
 
 </div>
 
 ---
 
-## 📑 Contents 🗺️
+## 📑 Contents
 
-- [✨ What's Inside 🎁](#-whats-inside-)
-- [💿 Installation 🛠️](#-installation-️)
-  - [📦 1. Recombine the ISO 🧩](#-1-recombine-the-iso-)
-  - [🔌 2. Flash and Boot ⚡](#-2-flash-and-boot-)
-  - [🧰 3. Install 🏗️](#-3-install-️)
-- [🎨 Post-Install Setup 🪄](#-post-install-setup-)
-  - [📥 1. Clone the Repository 🐙](#-1-clone-the-repository-)
-  - [🪟 2. Hyprland 💠](#-2-hyprland-)
-  - [🧩 3. Quickshell ⚡](#-3-quickshell-)
-  - [🌄 4. Wallpapers 🖼️](#-4-wallpapers-️)
-  - [🐱 5. Kitty 🐾](#-5-kitty-)
-  - [🐟 6. Fish Shell 🌊](#-6-fish-shell-)
-  - [🚀 7. Starship Prompt 🌠](#-7-starship-prompt-)
-  - [📊 8. Fastfetch 🏎️](#-8-fastfetch-️)
-  - [💡 9. Luciole 🔆](#-9-luciole-)
-  - [🌀 10. Zen Browser Permissions 🔐](#-10-zen-browser-permissions-)
-  - [💤 11. LazyVim 📝](#-11-lazyvim-)
-  - [🖥️ 12. SDDM 🌃](#️-12-sddm-)
-  - [🧹 Removing Unwanted 🗑️](#-removing-unwanted-️)
+- [✨ Features](#-features)
+- [⚡ Quick install](#-quick-install)
+- [💿 Installing from the ISO](#-installing-from-the-iso)
+- [⌨ Keybinds](#-keybinds)
+- [🎨 Extras](#-extras)
+- [🔒 Lock screen safety](#-lock-screen-safety)
+- [📁 Project structure](#-project-structure)
+- [🩺 Troubleshooting](#-troubleshooting)
 
 ---
 
-## ✨ What's Inside 🎁
+## ✨ Features
 
-| | 🧱 Component | 🎯 Purpose |
+https://github.com/user-attachments/assets/d8e371c4-f3cb-4931-a181-fe70d71d74d4
+
+| | Feature | What it does |
 |---|---|---|
-| 🐧 | **Arch Linux** | 🏔️ The base system |
-| 🪟 | **Hyprland** | 💠 Dynamic tiling Wayland compositor |
-| 🐱 | **Kitty** | ⚡ GPU-accelerated terminal |
-| 🐟 | **Fish** | 🤝 Friendly interactive shell |
-| 🚀 | **Starship** | 💨 Fast, minimal prompt |
-| 🌀 | **Zen Browser** | 🕵️ Privacy-focused browser (Flatpak) |
-| 📊 | **Fastfetch** | 🖼️ System info with a custom logo |
-| 🥚 | **eggs + krill** | 💿 Live ISO and system installer |
+| 🏝️ | **Dynamic island** | Shows music, screen recordings and charging |
+| 🧭 | **Workspace overview** | Live previews, drag windows between workspaces |
+| 🪟 | **Alt + Tab switcher** | Live previews, most recent first |
+| 🌆 | **Wallpaper carousel** | Browse along the bottom and pick a theme color |
+| 🚀 | **App launcher** | Apps, emoji, clipboard history and open windows |
+| 🔔 | **Notifications** | Slide-in toasts, history and Do Not Disturb |
+| 📅 | **Calendar** | Month view with weather and a to-do list |
+| 🎛️ | **Control panel** | Wi-Fi, Bluetooth, volume, brightness and media |
+| ⏻ | **Power menu** | Animated buttons on the left edge |
+| 🔒 | **Lock screen** | Big clock, music controls and notification count |
+| 🔋 | **Battery and idle** | Low battery warnings, auto lock and screen off |
+| 📸 | **Tools** | Screenshots, screen recording and color picker |
+| ❓ | **Cheat sheet** | Every shortcut on one screen |
+
+**Base system:** 🐱 Kitty · 🐟 Fish · 🚀 Starship · 🌀 Zen Browser · 📊 Fastfetch · 💡 Luciole
 
 ---
 
-## 💿 Installation 🛠️
+## ⚡ Quick install
 
-### 📦 1. Recombine the ISO 🧩
+On Arch Linux, as your normal user:
 
-The ISO is distributed in **three parts** 3️⃣. Download all of them into `~/Downloads` 📂, then join them 🔗:
+```bash
+curl -fsSL https://raw.githubusercontent.com/ClashMaster316/Archain-OS/main/install.sh | bash
+```
+
+🧐 Prefer to read it first? (Recommended.)
+
+```bash
+git clone https://github.com/ClashMaster316/Archain-OS.git ~/Archain-OS
+less ~/Archain-OS/install.sh
+~/Archain-OS/install.sh
+```
+
+The installer:
+
+1. 📦 Installs all packages, including the AUR ones.
+2. 💾 Renames your existing configs to `name.bak-date`.
+3. 📋 Copies the configs and wallpapers.
+4. 🔌 Enables services and makes Fish your shell.
+
+> [!IMPORTANT]
+> Needs Hyprland 0.55 or newer. Blur needs Hyprland 0.56+ and Quickshell 0.3+.
+
+---
+
+## 💿 Installing from the ISO
+
+**1️⃣ Recombine the ISO.** Download all three parts into `~/Downloads`:
 
 ```bash
 cd ~/Downloads
 cat Archains.part.0 Archains.part.1 Archains.part.2 > Archains.iso
 ```
 
-> [!IMPORTANT]
-> ❗ Make sure all three parts are fully downloaded and in the same folder, or the ISO won't boot. 🚫
-
-### 🔌 2. Flash and Boot ⚡
-
-Flash `Archains.iso` to a USB drive 💾 with your preferred tool, then boot from it 🥾:
-
-- 🔥 [balenaEtcher](https://etcher.balena.io/)
-- 🧷 [Ventoy](https://www.ventoy.net/)
-- 💾 `dd`
+**2️⃣ Flash and boot** with [balenaEtcher](https://etcher.balena.io/), [Ventoy](https://www.ventoy.net/) or `dd`.
 
 > [!WARNING]
-> ⚠️ Flashing erases everything on the USB drive. Back up anything you need first. 🛟
+> Flashing erases everything on the USB drive.
 
-### 🧰 3. Install 🏗️
-
-From the live session 🟢, start the installer:
+**3️⃣ Install** from the live session:
 
 ```bash
 sudo eggs sysinstall krill
 ```
 
----
-
-## 🎨 Post-Install Setup 🪄
-
-👣 Follow these steps in order. 🕒 Any existing config is backed up with a timestamp before the new one is copied.
-
-**📦 INSTALLING PACKAGES 📦**
-
-🔄 Update the system:
-
-```bash
-sudo pacman -Syu
-```
-
-🧱 Required Packages:
-
-```bash
-sudo pacman -Syu --needed \
-  hyprland quickshell hypridle hyprpolkitagent \
-  xdg-desktop-portal-hyprland xdg-desktop-portal-gtk \
-  qt6-declarative qt6-wayland qt6-svg qt6-imageformats \
-  pipewire pipewire-pulse wireplumber upower playerctl \
-  networkmanager bluez bluez-utils brightnessctl power-profiles-daemon \
-  wl-clipboard cliphist xdg-utils libnotify jq \
-  grim slurp wf-recorder satty hyprpicker awww gammastep \
-  kitty fish starship fastfetch luciole flatpak \
-  git github-cli base-devel imagemagick \
-  ttf-jetbrains-mono ttf-jetbrains-mono-nerd gnu-free-fonts \
-  noto-fonts noto-fonts-cjk noto-fonts-emoji unicode-emoji kdeconnect \
-  neovim mpv
-```
-
-🌟 AUR Packages:
-
-```bash
-git clone https://aur.archlinux.org/yay-bin.git ~/yay-bin &&
-cd ~/yay-bin && makepkg -si && cd ~
-yay -S --needed vscodium-bin bibata-cursor-theme-bin
-```
-
-🌀 Zen-Browser:
-
-```bash
-flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
-flatpak install flathub app.zen_browser.zen
-```
-
-🔌 Enable Services:
-
-```bash
-sudo systemctl enable --now NetworkManager bluetooth power-profiles-daemon upower
-systemctl --user enable --now pipewire pipewire-pulse wireplumber
-```
+Then run the [quick install](#-quick-install) to get the latest configs.
 
 ---
 
-### 📥 1. Clone the Repository 🐙
+## ⌨ Keybinds
 
-▶️ Run:
+Press `Super + /` to see these on screen.
 
-```bash
-git clone https://github.com/ClashMaster316/Archain-OS.git
-```
+| Keys | Action |
+|---|---|
+| `Super + Space` | 🚀 App launcher |
+| `Super + Tab` | 🧭 Workspace overview |
+| `Alt + Tab` | 🪟 Switch window |
+| `Super + A` | 🔎 Search open windows |
+| `Super + .` | 😀 Emoji search |
+| `Super + V` | 📋 Clipboard history |
+| `Super + B` | 🌆 Wallpaper carousel |
+| `Super + X` | ⏻ Power menu |
+| `Super + L` | 🔒 Lock screen |
+| `Super + T` / `E` / `W` / `C` | 💻 Terminal, files, browser, editor |
+| `Super + Q` | ❌ Close window |
+| `Super + 1-0` | 🔢 Go to workspace |
+| `Super + Shift + 1-0` | 📤 Send window to workspace |
+| `Super + S` | 🗂️ Scratchpad |
+| `Ctrl + Shift + S` | 📸 Screenshot a region |
 
-👤 Username:
-
-```
-ClashMaster316
-```
-
-🔑 Password:
-
-```
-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
-```
-
-### 🪟 2. Hyprland 💠
-
-<p align="center">
-<img width="500"  alt="Screenshot_2026-12-22_21-52-27" src="https://github.com/user-attachments/assets/3133171f-c909-407a-9840-db8d413305b0" />
-</p>
-
-📋 Copy the Hyprland config:
-
-```bash
-[ -e ~/.config/hypr ] && mv ~/.config/hypr ~/.config/hypr.bak-$(date +%s)
-  cp -r ~/Archain-OS/hypr ~/.config/
-```
-
-### 🧩 3. Quickshell ⚡
-
-https://github.com/user-attachments/assets/d8e371c4-f3cb-4931-a181-fe70d71d74d4
-
-📋 Copy the Quickshell config:
-
-```bash
-[ -e ~/.config/quickshell ] && mv ~/.config/quickshell ~/.config/quickshell.bak-$(date +%s)
-  cp -r ~/Archain-OS/quickshell ~/.config/
-```
-
-### 🌄 4. Wallpapers 🖼️
-
-<p align="center">
-  <img width="600" alt="collage-maker" src="https://github.com/user-attachments/assets/51233150-a683-4cb7-961c-a55cd62661b7" />
-</p>
-
-🎑 Copy the wallpapers to your Pictures folder:
-
-```bash
-mkdir -p ~/Pictures
-cp -r ~/Archain-OS/Wallpapers/ ~/Pictures/Wallpapers/
-```
-
-### 🐱 5. Kitty 🐾
-
-<p align="center">
-  <img width="600" alt="Screenshot_2026-12-22_21-56-36" src="https://github.com/user-attachments/assets/74adb008-bc87-4008-a213-d79bd8cff76b" />
-</p>
-
-📋 Copy the Kitty config:
-
-```bash
-[ -e ~/.config/kitty ] && mv ~/.config/kitty ~/.config/kitty.bak-$(date +%s)
-cp -r ~/Archain-OS/kitty ~/.config/
-```
-
-### 🐟 6. Fish Shell 🌊
-
-🐠 Set Fish as your default shell:
-
-```bash
-chsh -s /usr/bin/fish
-```
-
-> [!TIP]
-> 🔁 Log out and back in for the new default shell to take effect.
-
-📋 Copy the Fish config:
-
-```fish
-[ -e ~/.config/fish ] && mv ~/.config/fish ~/.config/fish.bak-$(date +%s)
-cp -r ~/Archain-OS/fish ~/.config/
-```
-
-### 🚀 7. Starship Prompt 🌠
-
-🛸 Install [Starship](https://starship.rs):
-
-```fish
-curl -sS https://starship.rs/install.sh | sh
-```
-
-### 📊 8. Fastfetch 🏎️
-
-📋 Copy the Fastfetch config:
-
-```fish
-[ -e ~/.config/fastfetch ] && mv ~/.config/fastfetch ~/.config/fastfetch.bak-$(date +%s)
-  cp -r ~/Archain-OS/fastfetch ~/.config/
-```
-
-> [!NOTE]
-> 🔤 The icons use [Nerd Font](https://www.nerdfonts.com/) glyphs. Set your terminal font to a Nerd Font, or they'll show as empty boxes. 🔲
-
-👀 Run `fastfetch` to see the result. 🎉
-
-### 💡 9. Luciole 🔆
-
-<p align="center">
-  <img width="600" alt="Screenshot_2026-12-22_21-59-16" src="https://github.com/user-attachments/assets/98f44310-bc95-4026-9cf2-fadbc6692f0e" />
-</p>
-
-📋 Copy the Luciole config:
-
-```fish
-[ -e ~/.config/luciole ] && mv ~/.config/luciole ~/.config/luciole.bak-$(date +%s)
-  cp -r ~/Archain-OS/luciole ~/.config/
-```
-
-### 🌀 10. Zen Browser Permissions 🔐
-
-🤔 If Zen Browser says files were downloaded but they aren't in your Downloads folder, run:
-
-```fish
-flatpak override --user --filesystem=xdg-download:rw app.zen_browser.zen
-
-flatpak override --user \
-        --filesystem=xdg-download \
-        --filesystem=~/Downloads \
-        app.zen_browser.zen
-```
-
-🔄 Restart Zen Browser afterwards.
-
-> [!NOTE]
-> 🛡️ This grants read and write access to your Downloads folder only, not the rest of your home directory. 🏠
+In the launcher, start with `:` for emoji, `;` for clipboard or `/` for windows.
 
 ---
 
-### 💤 11. LazyVim 📝
+## 🎨 Extras
 
-```fish
+### 🌄 Wallpapers
+
+<p align="center">
+  <img width="600" alt="Archain screenshot" src="https://github.com/user-attachments/assets/51233150-a683-4cb7-961c-a55cd62661b7" />
+</p>
+
+Put images in `~/Pictures/Wallpapers`, then press `Super + B`.
+
+### 🪟 Hyprland
+
+<p align="center">
+  <img width="500" alt="Archain screenshot" src="https://github.com/user-attachments/assets/3133171f-c909-407a-9840-db8d413305b0" />
+</p>
+
+### 🐱 Kitty
+
+<p align="center">
+  <img width="600" alt="Archain screenshot" src="https://github.com/user-attachments/assets/74adb008-bc87-4008-a213-d79bd8cff76b" />
+</p>
+
+### 💡 Luciole
+
+<p align="center">
+  <img width="600" alt="Archain screenshot" src="https://github.com/user-attachments/assets/98f44310-bc95-4026-9cf2-fadbc6692f0e" />
+</p>
+
+<details>
+<summary>💤 LazyVim</summary>
+
+```bash
 git clone https://github.com/LazyVim/starter ~/.config/nvim
-```
-
-```fish
 rm -rf ~/.config/nvim/.git
 ```
 
----
+</details>
 
-### 🖥️ 12. SDDM 🌃
+<details>
+<summary>🖥️ SDDM theme</summary>
+
+This runs a third-party script, so read it before you run it.
 
 ```bash
 bash -c "$(curl -fsSL https://raw.githubusercontent.com/keyitdev/sddm-astronaut-theme/master/setup.sh)"
 ```
 
----
+</details>
 
-### 🧹 Removing Unwanted 🗑️
+<details>
+<summary>🧹 Removing unwanted packages</summary>
 
-```fish
+Check the list pacman shows before you confirm.
+
+```bash
 sudo pacman -Rns dolphin vim htop dunst
 ```
+
+</details>
+
+---
+
+## 🔒 Lock screen safety
+
+> [!CAUTION]
+> Test the lock screen before relying on it. Set `testUnlockSeconds = 20` in `lockscreen/Lockscreen.qml`, lock, check your password works, then set it back to `0`.
+
+If you get stuck, switch to a TTY (`Ctrl + Alt + F3`), log in and run `qs ipc call lock unlock`.
+
+---
+
+## 📁 Project structure
+
+```
+Archain-OS/
+├── install.sh        # one-command installer
+├── hypr/             # Hyprland and hypridle
+├── quickshell/       # the desktop shell
+├── kitty/  fish/  fastfetch/  luciole/
+└── Wallpapers/
+```
+
+---
+
+## 🩺 Troubleshooting
+
+| Problem | Fix |
+|---|---|
+| 🔲 Icons show as boxes | Install `ttf-jetbrains-mono-nerd` and restart the shell |
+| 🖤 Shell doesn't appear | Run `qs` in a terminal and read the errors |
+| 🔑 No password prompt | Run `systemctl --user start hyprpolkitagent` |
+| 🌀 Downloads missing from Zen | Run `flatpak override --user --filesystem=xdg-download:rw app.zen_browser.zen` |
+| ⚠ Qt version warning | Update or rebuild the `quickshell` package |
+
+---
 
 <div align="center">
 
 ⛓️💖 Made with ⛓️ for Chains 💖⛓️
-
-🎉 🐧 🪟 🐱 🐟 🚀 🌀 🎉
 
 </div>
