@@ -31,7 +31,11 @@
 
 ## ✨ Features
 
-https://github.com/user-attachments/assets/d8e371c4-f3cb-4931-a181-fe70d71d74d4
+
+
+https://github.com/user-attachments/assets/5cc8bf93-183f-4980-8e69-f42be1f353ce
+
+
 
 | | Feature | What it does |
 |---|---|---|
