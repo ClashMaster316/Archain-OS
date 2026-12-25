@@ -250,7 +250,10 @@ bash -c "$(curl -fsSL https://raw.githubusercontent.com/keyitdev/sddm-astronaut-
 Check the list pacman shows before you confirm.
 
 ```bash
-sudo pacman -Rns dolphin vim htop dunst
+sudo pacman -Rns dolphin vim htop dunst wofi \
+  flameshot network-manager-applet polkit-kde-agent \
+  xf86-video-amdgpu xf86-video-ati xf86-video-nouveau \
+  vulkan-nouveau libva-intel-driver vpl-gpu-rt yay-bin-debug
 ```
 
 </details>
