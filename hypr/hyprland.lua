@@ -383,6 +383,8 @@ hl.bind(M .. " + Alt + C", hl.dsp.window.center())
 hl.bind(M .. " + U", hl.dsp.window.pseudo())
 hl.bind(M .. " + J", hl.dsp.layout("togglesplit")) -- dwindle only
 hl.bind("CTRL + SHIFT + S", hl.dsp.exec_cmd("sh ~/.config/quickshell/scripts/screenshot.sh region --copy --save"))
+hl.bind(M .. " + F", hl.dsp.window.fullscreen({ mode = "fullscreen", action = "toggle" }))
+hl.bind(M .. " + SHIFT + F", hl.dsp.window.fullscreen({ mode = "maximized", action = "toggle" }))
 
 -- 8d. Focus -------------------------------------------------------------------
 for _, dir in ipairs({ "left", "right", "up", "down" }) do
