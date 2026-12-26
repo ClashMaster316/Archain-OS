@@ -35,6 +35,8 @@ Scope {
         [
             { "name": "Windows", "binds": [
                 ["Alt Tab", "Switch window"],
+                ["Super F", "Fullscreen"],
+                ["Super Shift F", "Maximize"],
                 ["Super Q", "Close window"],
                 ["Super Alt Space", "Toggle floating"],
                 ["Super Alt C", "Center window"],
