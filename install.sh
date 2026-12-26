@@ -20,7 +20,7 @@ PACKAGES=(
     networkmanager bluez bluez-utils brightnessctl power-profiles-daemon
     wl-clipboard cliphist xdg-utils libnotify jq curl
     grim slurp wf-recorder satty hyprpicker awww gammastep
-    kitty fish starship fastfetch luciole flatpak
+    kitty fish starship fastfetch luciole
     git github-cli base-devel imagemagick
     ttf-jetbrains-mono ttf-jetbrains-mono-nerd gnu-free-fonts
     noto-fonts noto-fonts-cjk noto-fonts-emoji unicode-emoji
