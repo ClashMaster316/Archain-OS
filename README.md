@@ -112,7 +112,7 @@ sudo pacman -Syu --needed \
 ```bash
 git clone https://aur.archlinux.org/yay-bin.git ~/yay-bin &&
 cd ~/yay-bin && makepkg -si && cd ~
-yay -S --needed vscodium-bin bibata-cursor-theme-bin
+yay -S --needed vscodium-bin bibata-cursor-theme-bin zen-browser-bin
 ```
 
 ### 3️⃣ Enable services
