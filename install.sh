@@ -26,7 +26,7 @@ PACKAGES=(
     noto-fonts noto-fonts-cjk noto-fonts-emoji unicode-emoji
     kdeconnect neovim mpv
 )
-AUR_PACKAGES=(vscodium-bin bibata-cursor-theme-bin)
+AUR_PACKAGES=(vscodium-bin bibata-cursor-theme-bin zen-browser-bin)
 CONFIGS=(hypr quickshell kitty fish fastfetch luciole)
 
 # use the folder this script is in, or clone the repo if it was piped from the web
@@ -56,13 +56,6 @@ install_aur() {
         rm -rf "$tmp"
     fi
     yay -S --needed "${AUR_PACKAGES[@]}" || warn "Some AUR packages failed: ${AUR_PACKAGES[*]}"
-}
-
-install_browser() {
-    flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo &&
-        flatpak install -y flathub app.zen_browser.zen &&
-        flatpak override --user --filesystem=xdg-download:rw app.zen_browser.zen ||
-        warn "Zen Browser was not set up"
 }
 
 copy_configs() {
@@ -108,8 +101,6 @@ main() {
     find_repo
     say "Installing AUR packages"
     install_aur
-    say "Setting up Zen Browser"
-    install_browser
     say "Copying configs"
     copy_configs
     say "Enabling services"
