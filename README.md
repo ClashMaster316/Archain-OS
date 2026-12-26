@@ -100,7 +100,7 @@ sudo pacman -Syu --needed \
   networkmanager bluez bluez-utils brightnessctl power-profiles-daemon \
   wl-clipboard cliphist xdg-utils libnotify jq curl \
   grim slurp wf-recorder satty hyprpicker awww gammastep \
-  kitty fish starship fastfetch luciole flatpak \
+  kitty fish starship fastfetch luciole \
   git github-cli base-devel imagemagick \
   ttf-jetbrains-mono ttf-jetbrains-mono-nerd gnu-free-fonts \
   noto-fonts noto-fonts-cjk noto-fonts-emoji unicode-emoji \
@@ -115,28 +115,20 @@ cd ~/yay-bin && makepkg -si && cd ~
 yay -S --needed vscodium-bin bibata-cursor-theme-bin
 ```
 
-### 3️⃣ Zen Browser
-
-```bash
-flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
-flatpak install flathub app.zen_browser.zen
-flatpak override --user --filesystem=xdg-download:rw app.zen_browser.zen
-```
-
-### 4️⃣ Enable services
+### 3️⃣ Enable services
 
 ```bash
 sudo systemctl enable --now NetworkManager bluetooth power-profiles-daemon upower
 systemctl --user enable --now pipewire pipewire-pulse wireplumber
 ```
 
-### 5️⃣ Clone the repository
+### 4️⃣ Clone the repository
 
 ```bash
 git clone https://github.com/ClashMaster316/Archain-OS.git ~/Archain-OS
 ```
 
-### 6️⃣ Copy the configs
+### 5️⃣ Copy the configs
 
 Existing folders are renamed as backups first.
 
@@ -152,14 +144,14 @@ done
 
 Run this block in `bash`. If you're already using Fish, type `bash` first.
 
-### 7️⃣ Wallpapers
+### 6️⃣ Wallpapers
 
 ```bash
 mkdir -p ~/Pictures/Wallpapers
 cp -r ~/Archain-OS/Wallpapers/. ~/Pictures/Wallpapers/
 ```
 
-### 8️⃣ Set Fish as your shell
+### 7️⃣ Set Fish as your shell
 
 ```bash
 chsh -s /usr/bin/fish
