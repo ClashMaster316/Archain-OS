@@ -84,6 +84,23 @@ enable_services() {
         warn "Audio services could not be enabled"
 }
 
+# delete the downloaded repo, but only if nothing in it would be lost
+cleanup() {
+    [[ -d $REPO/.git && $REPO != "$HOME" ]] || return 0
+    if (( ${#FAILED[@]} )); then
+        echo "Keeping $REPO because some steps failed."
+        return 0
+    fi
+    if [[ -n $(git -C "$REPO" status --porcelain) ||
+          -n $(git -C "$REPO" log --branches --not --remotes --oneline) ]]; then
+        echo "Keeping $REPO because it has changes that aren't on GitHub."
+        return 0
+    fi
+    cd "$HOME"
+    rm -rf -- "$REPO"
+    echo "Removed $REPO"
+}
+
 main() {
     [[ $EUID -ne 0 ]] || die "Run this as your normal user, not with sudo"
     command -v pacman >/dev/null || die "This installer is for Arch Linux"
@@ -107,6 +124,9 @@ main() {
     enable_services
     say "Making Fish your shell"
     sudo chsh -s /usr/bin/fish "$USER" || warn "Default shell was not changed"
+
+    cleanup
+    echo "Reboot, then log in to Hyprland. Press Super + / to see the shortcuts."
 
     say "Done"
     if (( ${#FAILED[@]} )); then
