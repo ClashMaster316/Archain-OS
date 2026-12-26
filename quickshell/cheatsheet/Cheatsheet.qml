@@ -21,6 +21,7 @@ Scope {
                 ["Super E", "File manager"],
                 ["Super W", "Browser"],
                 ["Super C", "Editor"],
+                ["Super G", "Gamemode"],
                 ["Super Space", "App launcher"] ] },
             { "name": "Shell", "binds": [
                 ["Super /", "This cheat sheet"],
