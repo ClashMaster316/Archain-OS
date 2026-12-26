@@ -124,7 +124,8 @@ Item {
             anchors.verticalCenter: parent.verticalCenter
             width: 24
             height: 24
-            radius: 7
+            radius: 12
+            transform: Translate { x: -8 }    // move left; make the number bigger to move further
             color: Theme.glassHover
 
             Text {
