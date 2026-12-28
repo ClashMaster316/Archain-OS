@@ -91,8 +91,7 @@ setup_sddm() {
     read -rp "Set up the Archain login screen (SDDM)? [y/N] " answer
     [[ $answer == [yY]* ]] || return 0
 
-    sudo pacman -S --needed sddm qt6-declarative || { warn "SDDM was not installed"; return 0; }
-    sudo mkdir -p /usr/share/sddm/themes /etc/sddm.conf.d
+sudo pacman -S --needed sddm qt6-declarative qt6-multimedia qt6-multimedia-ffmpeg || { warn "SDDM was not installed"; return 0; }    sudo mkdir -p /usr/share/sddm/themes /etc/sddm.conf.d
     sudo cp -r "$REPO/sddm/archain" /usr/share/sddm/themes/
 
     local wall
