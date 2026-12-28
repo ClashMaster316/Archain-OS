@@ -24,7 +24,7 @@ PACKAGES=(
     git github-cli base-devel imagemagick
     ttf-jetbrains-mono ttf-jetbrains-mono-nerd gnu-free-fonts
     noto-fonts noto-fonts-cjk noto-fonts-emoji unicode-emoji
-    kdeconnect neovim mpv
+    kdeconnect neovim mpv gamemode
 )
 AUR_PACKAGES=(vscodium-bin bibata-cursor-theme-bin zen-browser-bin)
 CONFIGS=(hypr quickshell kitty fish fastfetch luciole)
@@ -84,6 +84,31 @@ enable_services() {
         warn "Audio services could not be enabled"
 }
 
+# optional: the Archain login screen. Skipped unless you answer yes.
+setup_sddm() {
+    [[ -d $REPO/sddm/archain && ${ASK:-1} == 1 ]] || return 0
+    local answer theme=/usr/share/sddm/themes/archain
+    read -rp "Set up the Archain login screen (SDDM)? [y/N] " answer
+    [[ $answer == [yY]* ]] || return 0
+
+    sudo pacman -S --needed sddm qt6-declarative || { warn "SDDM was not installed"; return 0; }
+    sudo mkdir -p /usr/share/sddm/themes /etc/sddm.conf.d
+    sudo cp -r "$REPO/sddm/archain" /usr/share/sddm/themes/
+
+    local wall
+    wall=$(find "$REPO/Wallpapers" -type f \( -iname '*.jpg' -o -iname '*.png' \) -print -quit 2>/dev/null || true)
+    [[ -z $wall ]] || sudo cp "$wall" "$theme/background.jpg"
+
+    printf '[Theme]\nCurrent=archain\n\n[General]\nInputMethod=\n' |
+        sudo tee /etc/sddm.conf.d/zz-archain.conf >/dev/null
+    # /etc/sddm.conf wins over the folder above, so update it too (lines may be indented)
+    if [[ -f /etc/sddm.conf ]]; then
+        sudo sed -i 's/^\([[:space:]]*Current=\).*/\1archain/; s/^\([[:space:]]*InputMethod=\).*/\1/' /etc/sddm.conf
+    fi
+    # fails if another login manager is already enabled
+    sudo systemctl enable sddm || warn "SDDM was not enabled (is another login manager active?)"
+}
+
 # delete the downloaded repo, but only if nothing in it would be lost
 cleanup() {
     [[ -d $REPO/.git && $REPO != "$HOME" ]] || return 0
@@ -107,7 +132,9 @@ main() {
 
     echo "This installs packages and replaces these folders in ~/.config: ${CONFIGS[*]}"
     echo "Existing folders are renamed to <name>.bak-$STAMP, not deleted."
-    if [[ ${1:-} != -y ]]; then
+    ASK=1
+    [[ ${1:-} != -y ]] || ASK=0
+    if (( ASK )); then
         read -rp "Continue? [y/N] " answer
         [[ $answer == [yY]* ]] || die "Cancelled"
     fi
@@ -122,17 +149,18 @@ main() {
     copy_configs
     say "Enabling services"
     enable_services
+    sudo usermod -aG gamemode "$USER" || warn "You were not added to the gamemode group"
     say "Making Fish your shell"
     sudo chsh -s /usr/bin/fish "$USER" || warn "Default shell was not changed"
 
-    cleanup
-    echo "Reboot, then log in to Hyprland. Press Super + / to see the shortcuts."
+    setup_sddm
 
     say "Done"
     if (( ${#FAILED[@]} )); then
         echo "These need your attention:"
         printf '  - %s\n' "${FAILED[@]}"
     fi
+    cleanup
     echo "Reboot, then log in to Hyprland. Press Super + / to see the shortcuts."
 }
 
