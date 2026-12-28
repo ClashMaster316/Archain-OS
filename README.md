@@ -21,7 +21,6 @@
 - [✨ Features](#-features)
 - [⚡ Quick install](#-quick-install)
 - [🔧 Manual installation](#-manual-installation)
-- [💿 Installing from the ISO](#-installing-from-the-iso)
 - [⌨ Keybinds](#-keybinds)
 - [🎨 Extras](#-extras)
 - [🔒 Lock screen safety](#-lock-screen-safety)
@@ -180,30 +179,6 @@ sudo systemctl enable sddm
 ```
 
 Preview it with `sddm-greeter-qt6 --test-mode --theme /usr/share/sddm/themes/archain`.
-
----
-
-## 💿 Installing from the ISO
-
-**1️⃣ Recombine the ISO.** Download all three parts into `~/Downloads`:
-
-```bash
-cd ~/Downloads
-cat Archains.part.0 Archains.part.1 Archains.part.2 > Archains.iso
-```
-
-**2️⃣ Flash and boot** with [balenaEtcher](https://etcher.balena.io/), [Ventoy](https://www.ventoy.net/) or `dd`.
-
-> [!WARNING]
-> Flashing erases everything on the USB drive.
-
-**3️⃣ Install** from the live session:
-
-```bash
-sudo eggs sysinstall krill
-```
-
-Then run the [quick install](#-quick-install) to get the latest configs.
 
 ---
 
