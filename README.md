@@ -10,7 +10,7 @@
 ![Fish](https://img.shields.io/badge/Fish_Shell-4AAE46?style=for-the-badge)
 ![Starship](https://img.shields.io/badge/Starship-DD0B78?style=for-the-badge&logo=starship&logoColor=white)
 
-<img width="960" alt="Archain desktop" src="https://github.com/user-attachments/assets/dc7465be-3159-4c15-9356-e101c7af5d17" />
+<img width="960" alt="Archain desktop" src="https://github.com/user-attachments/assets/f091a76c-d5e0-4a65-be74-654bfd87e49a" />
 
 </div>
 
@@ -21,6 +21,7 @@
 - [✨ Features](#-features)
 - [⚡ Quick install](#-quick-install)
 - [🔧 Manual installation](#-manual-installation)
+- [💿 Installing from the ISO](#-installing-from-the-iso)
 - [⌨ Keybinds](#-keybinds)
 - [🎨 Extras](#-extras)
 - [🔒 Lock screen safety](#-lock-screen-safety)
@@ -31,11 +32,7 @@
 
 ## ✨ Features
 
-
-
-https://github.com/user-attachments/assets/5cc8bf93-183f-4980-8e69-f42be1f353ce
-
-
+https://github.com/user-attachments/assets/d8e371c4-f3cb-4931-a181-fe70d71d74d4
 
 | | Feature | What it does |
 |---|---|---|
@@ -52,6 +49,8 @@ https://github.com/user-attachments/assets/5cc8bf93-183f-4980-8e69-f42be1f353ce
 | 🔋 | **Battery and idle** | Low battery warnings, auto lock and screen off |
 | 📸 | **Tools** | Screenshots, screen recording and color picker |
 | ❓ | **Cheat sheet** | Every shortcut on one screen |
+| 🎮 | **Gaming mode** | One key turns effects off and starts GameMode |
+| 🖥️ | **Login screen** | SDDM theme matching the lock screen |
 
 **Base system:** 🐱 Kitty · 🐟 Fish · 🚀 Starship · 🌀 Zen Browser · 📊 Fastfetch · 💡 Luciole
 
@@ -79,6 +78,8 @@ The installer:
 2. 💾 Renames your existing configs to `name.bak-date`.
 3. 📋 Copies the configs and wallpapers.
 4. 🔌 Enables services and makes Fish your shell.
+5. 🖥️ Asks whether to set up the login screen (default: no).
+6. 🧹 Deletes the downloaded repo, unless a step failed or it has unpushed changes.
 
 > [!IMPORTANT]
 > Needs Hyprland 0.55 or newer. Blur needs Hyprland 0.56+ and Quickshell 0.3+.
@@ -104,7 +105,7 @@ sudo pacman -Syu --needed \
   git github-cli base-devel imagemagick \
   ttf-jetbrains-mono ttf-jetbrains-mono-nerd gnu-free-fonts \
   noto-fonts noto-fonts-cjk noto-fonts-emoji unicode-emoji \
-  kdeconnect neovim mpv
+  kdeconnect neovim mpv gamemode
 ```
 
 ### 2️⃣ AUR packages
@@ -159,6 +160,51 @@ chsh -s /usr/bin/fish
 
 Log out and back in for it to take effect.
 
+### 8️⃣ GameMode group
+
+```bash
+sudo usermod -aG gamemode $USER
+```
+
+### 9️⃣ Login screen (optional)
+
+Run these from a freshly cloned repo, using any wallpaper as the background.
+
+```bash
+sudo pacman -S --needed sddm
+sudo cp -r ~/Archain-OS/sddm/archain /usr/share/sddm/themes/
+sudo cp ~/Pictures/Wallpapers/"your-image.jpg" /usr/share/sddm/themes/archain/background.jpg
+sudo mkdir -p /etc/sddm.conf.d
+printf '[Theme]\nCurrent=archain\n\n[General]\nInputMethod=\n' | sudo tee /etc/sddm.conf.d/zz-archain.conf
+sudo systemctl enable sddm
+```
+
+Preview it with `sddm-greeter-qt6 --test-mode --theme /usr/share/sddm/themes/archain`.
+
+---
+
+## 💿 Installing from the ISO
+
+**1️⃣ Recombine the ISO.** Download all three parts into `~/Downloads`:
+
+```bash
+cd ~/Downloads
+cat Archains.part.0 Archains.part.1 Archains.part.2 > Archains.iso
+```
+
+**2️⃣ Flash and boot** with [balenaEtcher](https://etcher.balena.io/), [Ventoy](https://www.ventoy.net/) or `dd`.
+
+> [!WARNING]
+> Flashing erases everything on the USB drive.
+
+**3️⃣ Install** from the live session:
+
+```bash
+sudo eggs sysinstall krill
+```
+
+Then run the [quick install](#-quick-install) to get the latest configs.
+
 ---
 
 ## ⌨ Keybinds
@@ -178,6 +224,9 @@ Press `Super + /` to see these on screen.
 | `Super + L` | 🔒 Lock screen |
 | `Super + T` / `E` / `W` / `C` | 💻 Terminal, files, browser, editor |
 | `Super + Q` | ❌ Close window |
+| `Super + F` | 🖥️ Fullscreen |
+| `Super + Shift + F` | 🔲 Maximize |
+| `Super + G` | 🎮 Gaming mode |
 | `Super + 1-0` | 🔢 Go to workspace |
 | `Super + Shift + 1-0` | 📤 Send window to workspace |
 | `Super + S` | 🗂️ Scratchpad |
@@ -226,25 +275,12 @@ rm -rf ~/.config/nvim/.git
 </details>
 
 <details>
-<summary>🖥️ SDDM theme</summary>
-
-This runs a third-party script, so read it before you run it.
-
-```bash
-bash -c "$(curl -fsSL https://raw.githubusercontent.com/keyitdev/sddm-astronaut-theme/master/setup.sh)"
-```
-
-</details>
-
-<details>
 <summary>🧹 Removing unwanted packages</summary>
 
 Check the list pacman shows before you confirm.
 
 ```bash
-sudo pacman -Rns dolphin vim htop dunst wofi \
-  flameshot network-manager-applet \ 
-  polkit-kde-agent yay-bin-debug
+sudo pacman -Rns dolphin vim htop dunst
 ```
 
 </details>
@@ -265,8 +301,9 @@ If you get stuck, switch to a TTY (`Ctrl + Alt + F3`), log in and run `qs ipc ca
 ```
 Archain-OS/
 ├── install.sh        # one-command installer
-├── hypr/             # Hyprland and hypridle
+├── hypr/             # Hyprland, hypridle and gaming mode
 ├── quickshell/       # the desktop shell
+├── sddm/             # login screen theme
 ├── kitty/  fish/  fastfetch/  luciole/
 └── Wallpapers/
 ```
@@ -280,7 +317,8 @@ Archain-OS/
 | 🔲 Icons show as boxes | Install `ttf-jetbrains-mono-nerd` and restart the shell |
 | 🖤 Shell doesn't appear | Run `qs` in a terminal and read the errors |
 | 🔑 No password prompt | Run `systemctl --user start hyprpolkitagent` |
-| 🌀 Downloads missing from Zen | Run `flatpak override --user --filesystem=xdg-download:rw app.zen_browser.zen` |
+| 🖥️ Old login theme still shows | Set `Current=archain` in `/etc/sddm.conf` too, as it overrides `sddm.conf.d` |
+| ⌨ Virtual keyboard on login | Set `InputMethod=` (empty) under `[General]` |
 | ⚠ Qt version warning | Update or rebuild the `quickshell` package |
 
 ---
