@@ -359,8 +359,6 @@ hl.layer_rule({
 local M = S.mod
 local P = S.programs
 
-hl.bind(M .. " + Alt + X", hl.dsp.exec_cmd("flameshot full"))
-
 -- 8a. Apps --------------------------------------------------------------------
 hl.bind(M .. " + T", hl.dsp.exec_cmd(P.terminal))
 hl.bind(M .. " + E", hl.dsp.exec_cmd(P.file_manager))
