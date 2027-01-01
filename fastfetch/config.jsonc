@@ -5,7 +5,7 @@
     	"type": "kitty",
       	"height": 20,
       	"padding": {
-    		"top": 1
+    		"top": 0
       	}
     },
     "display": {
