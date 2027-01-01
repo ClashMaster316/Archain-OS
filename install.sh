@@ -24,7 +24,7 @@ PACKAGES=(
     git github-cli base-devel imagemagick
     ttf-jetbrains-mono ttf-jetbrains-mono-nerd gnu-free-fonts
     noto-fonts noto-fonts-cjk noto-fonts-emoji unicode-emoji
-    kdeconnect neovim mpv gamemode
+    kdeconnect neovim mpv gamemode pacman-contrib
 )
 AUR_PACKAGES=(vscodium-bin bibata-cursor-theme-bin zen-browser-bin)
 CONFIGS=(hypr quickshell kitty fish fastfetch luciole)
