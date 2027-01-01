@@ -5,8 +5,10 @@ import Quickshell.Hyprland
 import Quickshell.Io
 import Quickshell.Services.Notifications
 import Quickshell.Wayland
+import "alttab"
 import "applauncher"
 import "battery"
+import "cheatsheet"
 import "island"
 import "lockscreen"
 import "osd"
@@ -14,8 +16,6 @@ import "overview"
 import "powermenu"
 import "toasts"
 import "wallpaper"
-import "cheatsheet"
-import "alttab"
 
 ShellRoot {
     // is the popup window mapped
@@ -82,6 +82,8 @@ ShellRoot {
     // Notification list (the server below fills it)
     property alias notifFeed: feedModel
     readonly property int notifCount: feedModel.count
+    property int updateCount: 0
+    readonly property string updateScript: Quickshell.env("HOME") + "/.config/quickshell/scripts/update.sh"
 
     function toggleDnd() {
         dnd = !dnd;
@@ -98,12 +100,17 @@ ShellRoot {
 
     // ── Popups ──────────────────────────────────────────────────────
     function togglePopup(actionId) {
-      if (actionId === "wallpaper") {
-        activePopup = "";
-        wallpapers.toggle();
-        return;
-      }
-       activePopup = (activePopup === actionId) ? "" : actionId;
+        if (actionId === "wallpaper") {
+            activePopup = "";
+            wallpapers.toggle();
+            return ;
+        }
+        activePopup = (activePopup === actionId) ? "" : actionId;
+        if (actionId === "update") {
+            activePopup = "";
+            updater.running = true;
+            return ;
+        }
     }
 
     // position in the pill; decides which way pages slide
@@ -214,6 +221,33 @@ ShellRoot {
         }
     }
 
+    Process {
+        id: updateCheck
+
+        command: ["sh", root.updateScript, "count"]
+
+        stdout: StdioCollector {
+            onStreamFinished: root.updateCount = Number(this.text.trim()) || 0
+        }
+
+    }
+
+    // check at startup, then every 30 minutes
+    Timer {
+        interval: 1.8e+06
+        running: true
+        repeat: true
+        triggeredOnStart: true
+        onTriggered: updateCheck.running = true
+    }
+
+    Process {
+        id: updater
+
+        command: ["kitty", "--title", "System update", "sh", root.updateScript]
+        onExited: updateCheck.running = true
+    }
+
     FileView {
         id: dndFile
 
@@ -289,15 +323,13 @@ ShellRoot {
     }
 
     AltTab {
-        
     }
 
     Cheatsheet {
-
     }
 
     WallpaperCarousel {
-       id: wallpapers
+        id: wallpapers
     }
 
     NotificationServer {
@@ -440,6 +472,10 @@ ShellRoot {
                 "name": "Clipboard",
                 "icon": "\uf0ea",
                 "actionId": "clipboard"
+            }, {
+                "name": "Update",
+                "icon": "\uf021",
+                "actionId": "update"
             }, {
                 "name": "Color Picker",
                 "icon": "\uf1fb",
@@ -586,7 +622,7 @@ ShellRoot {
 
                             // dot on the bell while there are notifications
                             Rectangle {
-                                readonly property bool on: modelData.actionId === "notifications" && root.notifCount > 0
+                                readonly property bool on: (modelData.actionId === "notifications" && root.notifCount > 0) || (modelData.actionId === "update" && root.updateCount > 0)
 
                                 anchors.right: glyph.right
                                 anchors.top: glyph.top
